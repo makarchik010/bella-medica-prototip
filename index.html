@@ -2,25 +2,27 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bella Medica — Клиника эстетической косметологии в Ижевске</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bella Medica — Клиника врачебной и эстетической косметологии в Ижевске</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F7F5F0;
-      --card: #FFFFFF;
-      --surface-soft: #EFECE6;
-      --text-main: #23221F;
-      --text-muted: #6E6A63;
-      --border: #E5E0D8;
-      --accent-dark: #262522;
-      --accent-green: #3E5448;
-      --accent-warm: #B85D32;
+      --bg-cream: #F7F5F0;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFECE6;
+      --border-soft: #E5E0D8;
+      --text-graphite: #262522;
+      --text-muted: #6B675E;
+      --accent-olive: #3E5448;
+      --accent-olive-hover: #2F4137;
+      --accent-terra: #B85D32;
+      --accent-terra-bg: #FBF1EC;
       --radius-lg: 20px;
       --radius-md: 14px;
-      --radius-pill: 999px;
+      --radius-sm: 10px;
+      --shadow-card: 0 10px 30px -12px rgba(38, 37, 34, 0.07);
     }
 
     * {
@@ -30,516 +32,788 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-cream);
+      color: var(--text-graphite);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #EAE7E1;
-      color: var(--text-main);
-      line-height: 1.5;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
+      font-size: 16px;
+      line-height: 1.55;
     }
 
-    .app-shell {
+    body {
+      background-color: var(--bg-cream);
+      overflow-x: hidden;
+      padding-bottom: 92px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .container {
       width: 100%;
-      max-width: 440px;
-      background-color: var(--bg);
-      min-height: 100vh;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
     /* Header */
-    .header {
-      background: var(--card);
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      height: 68px;
+      gap: 12px;
     }
 
-    .brand-title {
-      font-family: 'Lora', Georgia, serif;
-      font-size: 20px;
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Lora', serif;
+      font-size: 21px;
       font-weight: 600;
-      color: var(--text-main);
-      letter-spacing: -0.01em;
+      color: var(--text-graphite);
+      letter-spacing: 0.02em;
     }
 
     .brand-sub {
       font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: var(--text-muted);
-      margin-top: 1px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    .header-phone {
-      font-size: 13px;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phone-link {
+      display: none;
+      font-size: 14px;
       font-weight: 500;
-      color: var(--text-main);
+      color: var(--text-graphite);
       text-decoration: none;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-    }
-
-    /* Main container */
-    .content {
-      padding: 24px 18px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 12px 6px 8px;
-    }
-
-    .hero-kicker {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-warm);
-      margin-bottom: 12px;
-    }
-
-    .hero h1 {
-      font-family: 'Lora', Georgia, serif;
-      font-size: 32px;
-      font-weight: 600;
-      line-height: 1.15;
-      color: var(--text-main);
-      margin-bottom: 14px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-desc {
-      font-size: 15px;
-      color: var(--text-muted);
-      max-width: 340px;
-      margin: 0 auto 18px;
-    }
-
-    .hero-pillars {
-      font-family: 'Lora', Georgia, serif;
-      font-style: italic;
-      font-size: 17px;
-      color: var(--text-main);
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 22px;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      max-width: 280px;
-      background-color: var(--accent-green);
+      gap: 8px;
+      background: var(--accent-olive);
       color: #FFFFFF;
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      font-weight: 500;
-      padding: 15px 24px;
-      border-radius: var(--radius-md);
       border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
       text-decoration: none;
-      transition: opacity 0.2s;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-olive-hover);
     }
 
     .btn-primary:active {
-      opacity: 0.88;
+      transform: scale(0.98);
     }
 
-    /* Trust strip */
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 8px;
-    }
-
-    .trust-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 10px;
-      text-align: center;
-    }
-
-    .trust-val {
-      font-family: 'Lora', Georgia, serif;
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .trust-lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      line-height: 1.3;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 18px;
-    }
-
-    .section-kicker {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-warm);
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      font-family: 'Lora', Georgia, serif;
-      font-size: 23px;
-      font-weight: 600;
-      color: var(--text-main);
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
-
-    .section-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    /* Promo banner (editable via demo panel) */
-    .promo-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-    }
-
-    .promo-badge {
-      display: inline-block;
-      background: var(--surface-soft);
-      color: var(--accent-warm);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 10px;
-    }
-
-    .promo-title {
-      font-family: 'Lora', Georgia, serif;
-      font-size: 19px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .promo-text {
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-
-    /* Category pills */
-    .pills-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-    .pills-row::-webkit-scrollbar { display: none; }
-
-    .pill {
-      white-space: nowrap;
-      padding: 8px 15px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text-main);
-      font-size: 13px;
+      background: transparent;
+      color: var(--text-graphite);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 14px;
       font-weight: 500;
       cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
     }
 
-    .pill.active {
-      background: var(--accent-dark);
-      color: #FFFFFF;
-      border-color: var(--accent-dark);
+    .btn-outline:hover {
+      background: var(--bg-card);
+      border-color: var(--text-graphite);
     }
 
-    /* Interactive Booking & Service List (like beauty.skovtech.ru) */
-    .step-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      margin-top: 6px;
+    /* Live Offer Strip (Controlled by SKOV Bot) */
+    .offer-banner {
+      background: var(--accent-terra-bg);
+      border-bottom: 1px solid rgba(184, 93, 50, 0.22);
+      padding: 11px 0;
+      transition: background 0.35s ease;
     }
 
-    .service-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 20px;
+    .offer-banner.flash {
+      background: #F4DEC9;
     }
 
-    .service-row {
+    .offer-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 15px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--card);
-      cursor: pointer;
-      transition: border-color 0.15s, background-color 0.15s;
+      flex-wrap: wrap;
     }
 
-    .service-row.selected {
-      border-color: var(--accent-green);
-      background: #F4F7F5;
-    }
-
-    .service-name {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-main);
-    }
-
-    .service-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .service-price {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-main);
-      white-space: nowrap;
-    }
-
-    /* Date & Time Picker */
-    .dates-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .date-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: 12px;
-      padding: 8px 4px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .date-btn.selected {
-      background: var(--accent-dark);
+    .offer-badge {
+      display: inline-block;
+      background: var(--accent-terra);
       color: #FFFFFF;
-      border-color: var(--accent-dark);
-    }
-
-    .date-dow {
-      font-size: 10px;
-      text-transform: uppercase;
-      opacity: 0.7;
-    }
-
-    .date-num {
-      font-size: 15px;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .times-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 20px;
-    }
-
-    .time-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: 10px;
-      padding: 8px 4px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .time-btn.selected {
-      background: var(--accent-green);
-      color: #FFFFFF;
-      border-color: var(--accent-green);
-    }
-
-    /* Form */
-    .input-field {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      color: var(--text-main);
-      margin-bottom: 10px;
-      outline: none;
-    }
-
-    .input-field:focus {
-      border-color: var(--accent-green);
-      background: var(--card);
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin: 6px 0 16px;
-      line-height: 1.4;
-    }
-
-    .checkbox-row input {
-      margin-top: 2px;
-      accent-color: var(--accent-green);
-    }
-
-    .btn-submit {
-      width: 100%;
-      background: var(--accent-dark);
-      color: #FFFFFF;
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 15px;
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    /* Reviews */
-    .review-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 10px;
-    }
-
-    .review-text {
-      font-size: 14px;
-      color: var(--text-main);
-      margin-bottom: 12px;
-    }
-
-    .review-footer {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .review-author {
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    /* Footer */
-    .footer {
-      background: #1E2421;
-      color: #D6D3CD;
-      padding: 28px 20px 84px;
-      text-align: center;
-      margin-top: auto;
-    }
-
-    .footer-clinic {
-      font-family: 'Lora', Georgia, serif;
-      font-size: 17px;
-      color: #FFFFFF;
-      margin-bottom: 6px;
-    }
-
-    .footer-info {
-      font-size: 12.5px;
-      color: #A3A098;
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
-
-    .footer-legal {
       font-size: 11px;
-      color: #7C7A73;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .offer-text {
+      font-size: 13.5px;
+      color: var(--text-graphite);
+      font-weight: 500;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .offer-cta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-terra);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(184, 93, 50, 0.4);
+      padding-bottom: 1px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .license-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
       margin-bottom: 18px;
     }
 
-    .skov-badge {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 0.14em;
+    .license-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-olive);
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      color: var(--text-graphite);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-olive);
+    }
+
+    .hero-desc {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons .btn-primary,
+    .hero-buttons .btn-outline {
+      flex: 1 1 auto;
+      min-width: 160px;
+      padding: 14px 22px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .metric-val {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-graphite);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #E8E3D9;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .doctor-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 6px 4px;
+    }
+
+    .doctor-name {
+      font-family: 'Lora', serif;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .doctor-role {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .verified-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent-olive);
+      background: rgba(62, 84, 72, 0.09);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Section Headings */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: var(--accent-terra);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    /* Category Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--text-graphite);
+      border-color: var(--text-graphite);
       color: #FFFFFF;
-      border-bottom: 1px solid rgba(255,255,255,0.35);
-      padding-bottom: 3px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: #CFC8BC;
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .service-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent-olive);
+      background: rgba(62, 84, 72, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .service-duration {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .service-title {
+      font-family: 'Lora', serif;
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-graphite);
+    }
+
+    .service-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      gap: 12px;
+    }
+
+    .service-price {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-graphite);
+    }
+
+    .service-price span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .btn-book-sm {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      color: var(--text-graphite);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-book-sm:hover {
+      background: var(--accent-olive);
+      border-color: var(--accent-olive);
+      color: #FFFFFF;
+    }
+
+    /* Trust / Medical Standards Block */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .trust-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .trust-num {
+      font-family: 'Lora', serif;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--accent-terra);
+      margin-bottom: 6px;
+    }
+
+    .trust-item h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .trust-item p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Booking Wizard Card */
+    .booking-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .step-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-soft);
+      transition: background 0.25s ease;
+    }
+
+    .step-bar.active {
+      background: var(--accent-olive);
+    }
+
+    .wizard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .wizard-step-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-olive);
+    }
+
+    .wizard-title {
+      font-family: 'Lora', serif;
+      font-size: 21px;
+      margin-top: 2px;
+    }
+
+    .option-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .option-card.selected {
+      background: rgba(62, 84, 72, 0.08);
+      border-color: var(--accent-olive);
+    }
+
+    .option-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-graphite);
+    }
+
+    .option-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .option-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-olive);
+      white-space: nowrap;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .slot-chip {
+      padding: 11px 8px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--bg-cream);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-graphite);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .slot-chip.selected {
+      background: var(--accent-olive);
+      border-color: var(--accent-olive);
+      color: #FFFFFF;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--bg-cream);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--text-graphite);
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent-olive);
+      background: #FFFFFF;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 16px 0 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .consent-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent-olive);
+      flex-shrink: 0;
+    }
+
+    .wizard-nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    .wizard-nav .btn-primary {
+      flex: 1;
+      padding: 14px;
+    }
+
+    .summary-pill {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      color: var(--text-graphite);
+    }
+
+    /* Contacts & Footer */
+    .contacts-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .contact-row-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .contact-row-val {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text-graphite);
       text-decoration: none;
     }
 
-    /* Demo Telegram Admin Bar */
-    .demo-fab {
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 28px 0 36px;
+      margin-top: 24px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skov-signature {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-graphite);
+      text-transform: uppercase;
+    }
+
+    /* Demo Admin Floating Pill & Modal (SKOV Presentation Tool) */
+    .skov-demo-trigger {
       position: fixed;
-      bottom: 16px;
       right: 16px;
-      background: var(--accent-green);
-      color: #FFFFFF;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 11px 16px;
+      bottom: 18px;
+      z-index: 60;
+      background: var(--text-graphite);
+      color: #F7F5F0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 12px 18px;
       font-size: 12.5px;
       font-weight: 500;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 28px rgba(38, 37, 34, 0.28);
       cursor: pointer;
-      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skov-demo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #D97746;
     }
 
     .modal-backdrop {
-      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 60;
+      background: rgba(38, 37, 34, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: none;
       align-items: flex-end;
       justify-content: center;
+      padding: 16px;
     }
 
     .modal-backdrop.open {
@@ -548,317 +822,662 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border-radius: 22px 22px 0 0;
-      padding: 22px 20px 28px;
+      max-width: 460px;
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 24px 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
     }
 
-    .modal-header {
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
     }
 
-    .modal-title {
-      font-family: 'Lora', Georgia, serif;
-      font-size: 19px;
-      font-weight: 600;
-    }
-
-    .close-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
+    .modal-close {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      width: 30px;
-      height: 30px;
-      cursor: pointer;
       font-size: 16px;
+      cursor: pointer;
+      color: var(--text-graphite);
     }
 
     .toast {
       position: fixed;
-      top: 16px;
+      top: 80px;
       left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent-dark);
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--text-graphite);
       color: #FFFFFF;
-      padding: 12px 18px;
-      border-radius: var(--radius-pill);
+      padding: 11px 18px;
+      border-radius: 999px;
       font-size: 13px;
-      z-index: 80;
-      display: none;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
       white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .phone-link {
+        display: inline-block;
+      }
+      .hero {
+        padding: 56px 0 64px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 44px;
+      }
+      .hero h1 {
+        font-size: 44px;
+      }
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .trust-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .contacts-card {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .modal-backdrop {
+        align-items: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Шапка -->
-    <header class="header">
-      <div>
-        <div class="brand-title">Bella Medica</div>
-        <div class="brand-sub">Ижевск · Пушкинская, 286</div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-name">Bella Medica</span>
+        <span class="brand-sub">Клиника косметологии · Ижевск</span>
       </div>
-      <a href="tel:+79800426632" class="header-phone">+7 (980) 042-66-32</a>
-    </header>
-
-    <main class="content">
-      <!-- Первый экран -->
-      <section class="hero">
-        <div class="hero-kicker">Клиника врачебной косметологии</div>
-        <h1>Подчеркнём вашу естественную красоту</h1>
-        <p class="hero-desc">
-          Инъекционная, аппаратная и эстетическая косметология для лица и тела. Работаем по медицинской лицензии более 10 лет.
-        </p>
-        <div class="hero-pillars">
-          <span>Бережно</span>
-          <span>·</span>
-          <span>Безопасно</span>
-          <span>·</span>
-          <span>Профессионально</span>
-        </div>
-        <a href="#booking" class="btn-primary">Записаться на консультацию</a>
-      </section>
-
-      <!-- Цифры доверия -->
-      <section class="trust-grid">
-        <div class="trust-item">
-          <div class="trust-val">10+ лет</div>
-          <div class="trust-lbl">опыта врачей клиники</div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-val">400+</div>
-          <div class="trust-lbl">постоянных пациентов</div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-val">50+</div>
-          <div class="trust-lbl">сертификатов и лицензия</div>
-        </div>
-      </section>
-
-      <!-- Актуальная акция (управляется через демо-бота) -->
-      <section class="promo-card">
-        <div class="promo-badge" id="promoBadge">Спецпредложение · Декабрь</div>
-        <div class="promo-title" id="promoTitle">Зимнее восстановление кожи лица</div>
-        <div class="promo-text" id="promoText">
-          При записи на курс биоревитализации или безынъекционного ухода SkinHale — подготовительный пилинг в подарок.
-        </div>
-      </section>
-
-      <!-- Каталог услуг и онлайн-запись -->
-      <section class="card" id="booking">
-        <div class="section-kicker">Онлайн-запись и прайс</div>
-        <h2 class="section-title">Услуги и цены</h2>
-        <p class="section-sub">Выберите процедуру, удобное окно и оставьте телефон — администратор подтвердит запись.</p>
-
-        <div class="pills-row" id="categoryTabs">
-          <button class="pill active" data-cat="all">Все процедуры</button>
-          <button class="pill" data-cat="inject">Инъекции</button>
-          <button class="pill" data-cat="device">Аппаратная</button>
-          <button class="pill" data-cat="care">Эстетика и пилинги</button>
-        </div>
-
-        <div class="step-label">1. Выберите процедуру</div>
-        <div class="service-list" id="serviceList"></div>
-
-        <div class="step-label">2. Дата и свободное окно</div>
-        <div class="dates-grid" id="datesGrid"></div>
-        <div class="times-grid" id="timesGrid"></div>
-
-        <div class="step-label">3. Ваши контакты</div>
-        <form id="bookingForm">
-          <input type="text" class="input-field" id="clientName" placeholder="Ваше имя *" required />
-          <input type="tel" class="input-field" id="clientPhone" placeholder="+7 (999) 123-45-67 *" required />
-
-          <label class="checkbox-row">
-            <input type="checkbox" required checked />
-            <span>Соглашаюсь на обработку персональных данных в соответствии с 152-ФЗ и Политикой конфиденциальности клиники.</span>
-          </label>
-
-          <button type="submit" class="btn-submit" id="submitBtn">Подтвердить запись · 2 500 ₽</button>
-        </form>
-      </section>
-
-      <!-- Отзывы -->
-      <section>
-        <div class="section-kicker">Пациенты о нас</div>
-        <h2 class="section-title" style="margin-bottom: 14px;">Отзывы</h2>
-
-        <div class="review-card">
-          <p class="review-text">«Косметологи клиники Бэлла Медика прекрасно помогают мне справляться с возрастными изменениями кожи без серьёзных вмешательств. Никто не верит, что мне уже 55.»</p>
-          <div class="review-footer">
-            <span class="review-author">Нина С.</span>
-            <span>Bella Medica · Ижевск</span>
-          </div>
-        </div>
-
-        <div class="review-card">
-          <p class="review-text">«Начала ходить к косметологу Наталье недавно, провели 4 процедуры, и кожа просто сияет. Очень важно отдавать себя исключительно профессионалу с медицинским образованием.»</p>
-          <div class="review-footer">
-            <span class="review-author">Ольга К.</span>
-            <span>Bella Medica · Ижевск</span>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Подвал в стиле SKOV Technologies -->
-    <footer class="footer">
-      <div class="footer-clinic">Bella Medica · Ижевск</div>
-      <div class="footer-info">
-        ул. Пушкинская, 286 (вход со стороны ул. 10 лет Октября)<br />
-        Пн–Пт 09:00–20:00 · Сб–Вс 10:00–18:00<br />
-        Медицинская лицензия № ЛО-18-01-002518 от 11.09.2018
+      <div class="header-actions">
+        <a href="tel:+79800426632" class="phone-link">+7 (980) 042-66-32</a>
+        <a href="#booking" class="btn-primary">Записаться</a>
       </div>
-      <div class="footer-legal">
-        Имеются противопоказания. Необходима консультация специалиста.
-      </div>
-      <a href="https://skovtech.ru" target="_blank" class="skov-badge">Engineered by SKOV Technologies</a>
-    </footer>
-  </div>
+    </div>
+  </header>
 
-  <!-- Кнопка демонстрации Telegram-админки для встречи -->
-  <button class="demo-fab" id="openAdminBtn">Админ-панель SKOV</button>
-
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div class="modal-title">Управление через Telegram</div>
-        <button class="close-btn" id="closeAdminBtn">×</button>
-      </div>
-      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
-        Так администратор клиники меняет акцию или цену за 10 секунд с телефона — без программистов и платы за конструктор.
-      </p>
-      <input type="text" class="input-field" id="editPromoTitle" value="Зимнее восстановление кожи лица" />
-      <input type="text" class="input-field" id="editPromoText" value="При записи на курс биоревитализации или безынъекционного ухода SkinHale — подготовительный пилинг в подарок." />
-      <button class="btn-submit" id="savePromoBtn">Обновить на сайте</button>
+  <!-- Live Offer Strip (Updated dynamically via SKOV Admin Demo) -->
+  <div class="offer-banner" id="offerBanner">
+    <div class="container offer-inner">
+      <span class="offer-badge" id="offerBadge">Спецпредложение</span>
+      <p class="offer-text" id="offerText">Комплексное фотоомоложение Innovation Pro + консультация врача-косметолога со скидкой 15%</p>
+      <a href="#booking" class="offer-cta">Зафиксировать условие →</a>
     </div>
   </div>
 
-  <div class="toast" id="toast">Заявка отправлена в Telegram администратора</div>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="license-pill">
+          <span class="license-dot"></span>
+          <span>Медлицензия № ЛО-18-01-002518</span>
+        </div>
+        <h1>Врачебная и аппаратная косметология <em>с доказанным результатом</em></h1>
+        <p class="hero-desc">
+          Индивидуальные протоколы омоложения, сертифицированные препараты и оригинальные европейские аппараты в центре Ижевска. Приём ведёт главный врач клиники Наталья Владимировна Смолина.
+        </p>
+        <div class="hero-buttons">
+          <a href="#booking" class="btn-primary">Подобрать процедуру</a>
+          <a href="#services" class="btn-outline">Прайс и методики</a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val">10+ лет</div>
+            <div class="metric-label">врачебной практики в Ижевске</div>
+          </div>
+          <div>
+            <div class="metric-val">400+</div>
+            <div class="metric-label">постоянных пациентов</div>
+          </div>
+          <div>
+            <div class="metric-val">100%</div>
+            <div class="metric-label">сертифицированные препараты</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-photo-frame">
+          <!-- Подставьте путь к фото 5 (портрет Натальи с APTOS) или фото 1 (Icoone) -->
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Главный врач клиники Bella Medica Смолина Наталья Владимировна">
+        </div>
+        <div class="doctor-caption">
+          <div>
+            <div class="doctor-name">Смолина Наталья Владимировна</div>
+            <div class="doctor-role">Главный врач · Косметолог, дерматолог, трихолог</div>
+          </div>
+          <span class="verified-tag">Врач-эксперт</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Transparent Pricing -->
+  <section id="services">
+    <div class="container">
+      <div class="section-kicker">Методики и актуальный прайс</div>
+      <h2 class="section-title">Направления клиники</h2>
+      <p class="section-sub">Прозрачная стоимость без скрытых доплат. Окончательный протокол и объём препарата врач подбирает на очной диагностике.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-cat="hardware">Аппаратная косметология</button>
+        <button class="tab-btn" data-cat="injection">Инъекционные методики</button>
+        <button class="tab-btn" data-cat="aesthetic">Эстетика и лечение акне</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Medical Standards -->
+  <section>
+    <div class="container">
+      <div class="section-kicker">Медицинский подход</div>
+      <h2 class="section-title">Почему пациенты доверяют Bella Medica</h2>
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-num">01 / Безопасность</div>
+          <h3>Вскрытие препарата при вас</h3>
+          <p>Перед каждой инъекционной процедурой врач демонстрирует запечатанную упаковку Belotero, Radiesse или нитей APTOS и проверяет срок годности.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-num">02 / Оборудование</div>
+          <h3>Оригинальные аппаратные платформы</h3>
+          <p>Работаем на сертифицированных системах Icoone Laser, Exilis BTL, Innovation Pro и купольной фототерапии REVIXAN с регистрационными удостоверениями.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-num">03 / Эстетика</div>
+          <h3>Без гиперкоррекции и шаблонов</h3>
+          <p>Сохраняем естественную мимику и индивидуальные черты лица. Назначаем только те процедуры, которые действительно показаны вашей коже.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-step Online Booking -->
+  <section id="booking">
+    <div class="container">
+      <div class="section-kicker">Онлайн-запись 24/7</div>
+      <h2 class="section-title">Запишитесь на приём за 30 секунд</h2>
+      <p class="section-sub">Выберите направление и удобное время — администратор подтвердит визит или синхронизирует окно в расписании DIKIDI.</p>
+
+      <div class="booking-wrapper" id="wizardContainer">
+        <div class="stepper">
+          <div class="step-bar active" id="bar1"></div>
+          <div class="step-bar" id="bar2"></div>
+          <div class="step-bar" id="bar3"></div>
+          <div class="step-bar" id="bar4"></div>
+        </div>
+
+        <div id="wizardBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts">
+    <div class="container">
+      <div class="section-kicker">Локация и график</div>
+      <h2 class="section-title">Ждём вас в клинике</h2>
+      <div class="contacts-card">
+        <div>
+          <div class="contact-row-label">Адрес в Ижевске</div>
+          <div class="contact-row-val">ул. Пушкинская, 286<br><span style="font-size:13px;color:var(--text-muted);font-weight:400;">Вход со стороны ул. 10 лет Октября</span></div>
+        </div>
+        <div>
+          <div class="contact-row-label">Режим работы</div>
+          <div class="contact-row-val">Пн–Пт: 09:00 – 20:00<br><span style="font-size:13px;color:var(--text-muted);font-weight:400;">Сб–Вс: 10:00 – 18:00</span></div>
+        </div>
+        <div>
+          <div class="contact-row-label">Телефон клиники</div>
+          <a href="tel:+79800426632" class="contact-row-val">+7 (980) 042-66-32</a><br>
+          <span style="font-size:13px;color:var(--accent-olive);">Доступна запись через DIKIDI и по телефону</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Клиника врачебной и эстетической косметологии «Bella Medica». ИП Смолина Наталья Владимировна (ИНН 183309393902).</div>
+      <div>Медицинская лицензия № ЛО-18-01-002518 от 11.09.2018. Имеются противопоказания, необходима консультация специалиста.</div>
+      <div class="skov-signature">ENGINEERED BY SKOV TECHNOLOGIES</div>
+    </div>
+  </footer>
+
+  <!-- Floating Demo Trigger for Presentation -->
+  <button class="skov-demo-trigger" id="openAdminDemo" type="button">
+    <span class="skov-demo-dot"></span>
+    <span>Админ-панель SKOV</span>
+  </button>
+
+  <!-- Modal Simulating Telegram Bot Content Management -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-terra);">Демо Telegram-бота управления</div>
+          <h3 style="font-size:20px;margin-top:2px;">Мгновенная смена акции на сайте</h3>
+        </div>
+        <button class="modal-close" id="closeAdminDemo" type="button">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
+        Так администратор клиники обновляет акции прямо со смартфона за 5 секунд — без программистов и сложных конструкторов.
+      </p>
+      <div class="form-group">
+        <label class="form-label">Метка плашки</label>
+        <input type="text" class="form-input" id="adminBadgeInput" value="Акция месяца">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Текст предложения на главной</label>
+        <input type="text" class="form-input" id="adminOfferInput" value="Сеанс Icoone Laser + консультация главврача за 4 900 ₽ до конца недели">
+      </div>
+      <button class="btn-primary" id="saveOfferBtn" type="button" style="width:100%;padding:14px;margin-top:6px;">
+        Опубликовать на сайте сейчас
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Обновлено через Telegram-бота SKOV</div>
 
   <script>
-    const services = [
-      { id: 1, cat: 'care', name: 'Консультация врача-косметолога', meta: '30 мин · диагностика кожи', price: '1 500 ₽' },
-      { id: 2, cat: 'inject', name: 'Биоревитализация лица', meta: '45 мин · глубокое увлажнение', price: '8 900 ₽' },
-      { id: 3, cat: 'device', name: 'Аппаратный SMAS-лифтинг', meta: '60 мин · ультразвуковая подтяжка', price: '18 500 ₽' },
-      { id: 4, cat: 'device', name: 'Безынъекционная биоревитализация SkinHale', meta: '40 мин · без уколов и реабилитации', price: '4 900 ₽' },
-      { id: 5, cat: 'device', name: 'Коррекция фигуры Icoone Laser', meta: '45 мин · лимфодренаж и тонус', price: '4 200 ₽' },
-      { id: 6, cat: 'care', name: 'Ультразвуковая чистка + пилинг', meta: '60 мин · ровный тон и чистые поры', price: '3 400 ₽' },
-      { id: 7, cat: 'inject', name: 'Ботулинотерапия (коррекция мимики)', meta: '30 мин · сертифицированные препараты', price: '350 ₽ / ед.' }
+    const SERVICES = [
+      {
+        id: 'icoone',
+        cat: 'hardware',
+        tag: 'Icoone Laser',
+        duration: '45 мин',
+        title: 'Вакуумно-роликовый массаж Icoone Laser',
+        desc: 'Глубокая микростимуляция тканей парными манипулами: лимфодренаж, коррекция силуэта и повышение упругости кожи.',
+        price: 'от 4 500 ₽'
+      },
+      {
+        id: 'exilis',
+        cat: 'hardware',
+        tag: 'BTL Exilis',
+        duration: '50 мин',
+        title: 'Неинвазивный РФ-лифтинг (лицо + шея)',
+        desc: 'Контролируемый прогрев дермы на аппарате Exilis от BTL для уплотнения овала лица без реабилитации.',
+        price: '10 000 ₽'
+      },
+      {
+        id: 'skinhale',
+        cat: 'hardware',
+        tag: 'SkinHale',
+        duration: '40 мин',
+        title: 'Безынъекционная биоревитализация SkinHale',
+        desc: 'Газожидкостное введение активных сывороток под давлением без проколов и следов. Эффект «фарфоровой кожи» сразу после сеанса.',
+        price: 'от 4 200 ₽'
+      },
+      {
+        id: 'ipl',
+        cat: 'hardware',
+        tag: 'Innovation Pro',
+        duration: '30 мин',
+        title: 'Лазерное фотоомоложение Innovation Pro',
+        desc: 'Удаление пигментации, сосудистой сетки и выравнивание тона лица прицельными световыми импульсами.',
+        price: 'от 2 000 ₽'
+      },
+      {
+        id: 'radiesse',
+        cat: 'injection',
+        tag: 'Векторный лифтинг',
+        duration: '60 мин',
+        title: 'Коллагеностимуляция Radiesse (Радиес)',
+        desc: 'Восстановление чёткого контура овала и запуск выработки собственного коллагена на 12–18 месяцев.',
+        price: '27 000 ₽'
+      },
+      {
+        id: 'lips',
+        cat: 'injection',
+        tag: 'Belotero Lips',
+        duration: '45 мин',
+        title: 'Контурная пластика губ',
+        desc: 'Деликатное увлажнение, коррекция асимметрии и естественный объём сертифицированными филлерами.',
+        price: '14 000 ₽'
+      },
+      {
+        id: 'aptos',
+        cat: 'injection',
+        tag: 'APTOS Visage',
+        duration: '60 мин',
+        title: 'Нитевой лифтинг APTOS',
+        desc: 'Армирование и перемещение мягких тканей лица рассасывающимися нитями без хирургического вмешательства.',
+        price: 'от 25 000 ₽'
+      },
+      {
+        id: 'botox',
+        cat: 'injection',
+        tag: 'Ботулинотерапия',
+        duration: '30 мин',
+        title: 'Коррекция мимических морщин',
+        desc: 'Точечная работа с зоной межбровья, лба и периорбитальной областью с сохранением живой мимики.',
+        price: 'от 110 ₽ / ед.'
+      },
+      {
+        id: 'revixan',
+        cat: 'aesthetic',
+        tag: 'REVIXAN',
+        duration: '35 мин',
+        title: 'Фотодинамическая терапия REVIXAN',
+        desc: 'Купольная LED-терапия для лечения акне, снятия воспалений и ускоренного восстановления после инъекций.',
+        price: 'от 3 200 ₽'
+      },
+      {
+        id: 'trichology',
+        cat: 'aesthetic',
+        tag: 'Трихология',
+        duration: '45 мин',
+        title: 'Консультация врача-трихолога и мезотерапия',
+        desc: 'Диагностика кожи головы, остановка выпадения волос и стимуляция роста фолликулов.',
+        price: 'от 2 500 ₽'
+      }
     ];
 
-    const dates = [
-      { dow: 'ЧТ', num: '3' },
-      { dow: 'ПТ', num: '4' },
-      { dow: 'СБ', num: '5' },
-      { dow: 'ВС', num: '6' },
-      { dow: 'ПН', num: '7' },
-      { dow: 'ВТ', num: '8' }
-    ];
+    // Render Services Tabs
+    const grid = document.getElementById('servicesGrid');
+    const tabBtns = document.querySelectorAll('.tab-btn');
 
-    const times = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30', '18:30', '19:15'];
-
-    let currentCat = 'all';
-    let selectedService = services[0];
-    let selectedDate = '3';
-    let selectedTime = '11:30';
-
-    const serviceListEl = document.getElementById('serviceList');
-    const submitBtnEl = document.getElementById('submitBtn');
-
-    function renderServices() {
-      const filtered = currentCat === 'all' ? services : services.filter(s => s.cat === currentCat);
-      serviceListEl.innerHTML = filtered.map(s => `
-        <div class="service-row ${s.id === selectedService.id ? 'selected' : ''}" data-id="${s.id}">
+    function renderServices(category) {
+      const filtered = SERVICES.filter(s => s.cat === category);
+      grid.innerHTML = filtered.map(item => `
+        <article class="service-card">
           <div>
-            <div class="service-name">${s.name}</div>
-            <div class="service-meta">${s.meta}</div>
+            <div class="service-top">
+              <span class="service-tag">${item.tag}</span>
+              <span class="service-duration">${item.duration}</span>
+            </div>
+            <h3 class="service-title">${item.title}</h3>
+            <p class="service-desc">${item.desc}</p>
           </div>
-          <div class="service-price">${s.price}</div>
-        </div>
+          <div class="service-footer">
+            <div class="service-price">
+              ${item.price}
+              <span>по прайсу клиники</span>
+            </div>
+            <button class="btn-book-sm" type="button" onclick="quickSelectService('${item.cat}', '${item.title}', '${item.price}')">
+              Выбрать
+            </button>
+          </div>
+        </article>
       `).join('');
-
-      document.querySelectorAll('.service-row').forEach(row => {
-        row.addEventListener('click', () => {
-          const id = Number(row.dataset.id);
-          selectedService = services.find(item => item.id === id);
-          submitBtnEl.textContent = `Подтвердить запись · ${selectedService.price}`;
-          renderServices();
-        });
-      });
     }
 
-    document.querySelectorAll('.pill').forEach(btn => {
+    tabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+        tabBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        currentCat = btn.dataset.cat;
-        renderServices();
+        renderServices(btn.dataset.cat);
       });
     });
 
-    const datesGridEl = document.getElementById('datesGrid');
-    function renderDates() {
-      datesGridEl.innerHTML = dates.map(d => `
-        <div class="date-btn ${d.num === selectedDate ? 'selected' : ''}" data-num="${d.num}">
-          <div class="date-dow">${d.dow}</div>
-          <div class="date-num">${d.num}</div>
-        </div>
-      `).join('');
+    renderServices('hardware');
 
-      document.querySelectorAll('.date-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedDate = btn.dataset.num;
-          renderDates();
-        });
-      });
+    // Interactive Booking Wizard State
+    const wizardState = {
+      step: 1,
+      category: 'hardware',
+      service: 'Вакуумно-роликовый массаж Icoone Laser',
+      price: 'от 4 500 ₽',
+      date: 'Завтра',
+      time: '14:30',
+      name: '',
+      phone: '',
+      consent: true
+    };
+
+    const CAT_LABELS = {
+      hardware: 'Аппаратная косметология',
+      injection: 'Инъекционные методики',
+      aesthetic: 'Эстетика, акне и трихология'
+    };
+
+    function updateStepBars() {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('bar' + i).classList.toggle('active', i <= wizardState.step);
+      }
     }
 
-    const timesGridEl = document.getElementById('timesGrid');
-    function renderTimes() {
-      timesGridEl.innerHTML = times.map(t => `
-        <button type="button" class="time-btn ${t === selectedTime ? 'selected' : ''}" data-time="${t}">${t}</button>
-      `).join('');
+    function renderWizard() {
+      updateStepBars();
+      const box = document.getElementById('wizardBody');
 
-      document.querySelectorAll('.time-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedTime = btn.dataset.time;
-          renderTimes();
-        });
-      });
+      if (wizardState.step === 1) {
+        box.innerHTML = `
+          <div class="wizard-header">
+            <div>
+              <div class="wizard-step-label">Шаг 1 из 4</div>
+              <div class="wizard-title">Выберите направление</div>
+            </div>
+          </div>
+          <div class="option-list">
+            ${Object.entries(CAT_LABELS).map(([key, label]) => `
+              <button type="button" class="option-card ${wizardState.category === key ? 'selected' : ''}" onclick="selectWizardCat('${key}')">
+                <div>
+                  <div class="option-title">${label}</div>
+                  <div class="option-meta">Первичный осмотр врача включён</div>
+                </div>
+                <span class="option-price">→</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (wizardState.step === 2) {
+        const list = SERVICES.filter(s => s.cat === wizardState.category);
+        box.innerHTML = `
+          <div class="wizard-header">
+            <div>
+              <div class="wizard-step-label">Шаг 2 из 4 · ${CAT_LABELS[wizardState.category]}</div>
+              <div class="wizard-title">Выберите процедуру</div>
+            </div>
+          </div>
+          <div class="option-list">
+            ${list.map(s => `
+              <button type="button" class="option-card ${wizardState.service === s.title ? 'selected' : ''}" onclick="selectWizardProc('${s.title}', '${s.price}')">
+                <div>
+                  <div class="option-title">${s.title}</div>
+                  <div class="option-meta">Длительность: ${s.duration}</div>
+                </div>
+                <span class="option-price">${s.price}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="wizard-nav">
+            <button type="button" class="btn-outline" onclick="goStep(1)">Назад</button>
+          </div>
+        `;
+      } else if (wizardState.step === 3) {
+        const dates = ['Сегодня', 'Завтра', 'Пт, 11 дек', 'Сб, 12 дек'];
+        const times = ['10:30', '12:00', '14:30', '16:00', '17:30', '19:00'];
+        box.innerHTML = `
+          <div class="wizard-header">
+            <div>
+              <div class="wizard-step-label">Шаг 3 из 4</div>
+              <div class="wizard-title">Удобный день и время</div>
+            </div>
+          </div>
+          <div class="form-label">Дата визита</div>
+          <div class="slots-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:16px;">
+            ${dates.map(d => `
+              <button type="button" class="slot-chip ${wizardState.date === d ? 'selected' : ''}" onclick="selectDate('${d}')">${d}</button>
+            `).join('')}
+          </div>
+          <div class="form-label">Свободные окна</div>
+          <div class="slots-grid">
+            ${times.map(t => `
+              <button type="button" class="slot-chip ${wizardState.time === t ? 'selected' : ''}" onclick="selectTime('${t}')">${t}</button>
+            `).join('')}
+          </div>
+          <div class="wizard-nav">
+            <button type="button" class="btn-outline" onclick="goStep(2)">Назад</button>
+            <button type="button" class="btn-primary" onclick="goStep(4)">Далее к контактам</button>
+          </div>
+        `;
+      } else if (wizardState.step === 4) {
+        box.innerHTML = `
+          <div class="wizard-header">
+            <div>
+              <div class="wizard-step-label">Шаг 4 из 4</div>
+              <div class="wizard-title">Подтверждение записи</div>
+            </div>
+          </div>
+          <div class="summary-pill">
+            <strong>${wizardState.service}</strong> (${wizardState.price})<br>
+            Желаемое время: <strong>${wizardState.date}, ${wizardState.time}</strong>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ваше имя</label>
+            <input type="text" class="form-input" id="clientName" placeholder="Например, Анна" value="${wizardState.name}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Телефон для связи</label>
+            <input type="tel" class="form-input" id="clientPhone" placeholder="+7 (___) ___-__-__" value="${wizardState.phone}">
+          </div>
+          <label class="consent-row">
+            <input type="checkbox" id="consentCheck" ${wizardState.consent ? 'checked' : ''}>
+            <span>Я даю согласие на обработку персональных данных в соответствии с Федеральным законом № 152-ФЗ и политикой конфиденциальности клиники «Bella Medica».</span>
+          </label>
+          <div class="wizard-nav">
+            <button type="button" class="btn-outline" onclick="goStep(3)">Назад</button>
+            <button type="button" class="btn-primary" onclick="submitBooking()">Записаться в клинику</button>
+          </div>
+        `;
+      } else if (wizardState.step === 5) {
+        box.innerHTML = `
+          <div style="text-align:center;padding:18px 8px;">
+            <div style="display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(62,84,72,0.1);color:var(--accent-olive);font-size:12px;font-weight:600;margin-bottom:12px;">
+              Заявка принята
+            </div>
+            <h3 style="font-size:24px;margin-bottom:8px;">Ждём вас, ${wizardState.name}!</h3>
+            <p style="font-size:14.5px;color:var(--text-muted);max-width:420px;margin:0 auto 20px;">
+              Администратор Bella Medica получил вашу запись на <strong>${wizardState.service}</strong> (${wizardState.date} в ${wizardState.time}) и свяжется с вами в течение 10 минут.
+            </p>
+            <button type="button" class="btn-outline" onclick="resetWizard()">Оформить ещё одну запись</button>
+          </div>
+        `;
+      }
     }
+
+    function goStep(step) {
+      wizardState.step = step;
+      renderWizard();
+    }
+
+    function selectWizardCat(cat) {
+      wizardState.category = cat;
+      wizardState.step = 2;
+      renderWizard();
+    }
+
+    function selectWizardProc(title, price) {
+      wizardState.service = title;
+      wizardState.price = price;
+      wizardState.step = 3;
+      renderWizard();
+    }
+
+    function selectDate(date) {
+      wizardState.date = date;
+      renderWizard();
+    }
+
+    function selectTime(time) {
+      wizardState.time = time;
+      renderWizard();
+    }
+
+    function quickSelectService(cat, title, price) {
+      wizardState.category = cat;
+      wizardState.service = title;
+      wizardState.price = price;
+      wizardState.step = 3;
+      renderWizard();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function submitBooking() {
+      const nameInput = document.getElementById('clientName').value.trim();
+      const phoneInput = document.getElementById('clientPhone').value.trim();
+      const consent = document.getElementById('consentCheck').checked;
+
+      if (!nameInput || !phoneInput) {
+        showToast('Укажите имя и телефон для подтверждения');
+        return;
+      }
+      if (!consent) {
+        showToast('Необходимо согласие на обработку данных (152-ФЗ)');
+        return;
+      }
+      wizardState.name = nameInput;
+      wizardState.phone = phoneInput;
+      wizardState.step = 5;
+      renderWizard();
+    }
+
+    function resetWizard() {
+      wizardState.step = 1;
+      wizardState.name = '';
+      wizardState.phone = '';
+      renderWizard();
+    }
+
+    renderWizard();
+
+    // SKOV Admin Demo Modal Logic
+    const adminModal = document.getElementById('adminModal');
+    const openAdminBtn = document.getElementById('openAdminDemo');
+    const closeAdminBtn = document.getElementById('closeAdminDemo');
+    const saveOfferBtn = document.getElementById('saveOfferBtn');
+    const toast = document.getElementById('toast');
 
     function showToast(msg) {
-      const toast = document.getElementById('toast');
       toast.textContent = msg;
-      toast.style.display = 'block';
-      setTimeout(() => { toast.style.display = 'none'; }, 3000);
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    document.getElementById('bookingForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      showToast(`Запись на ${selectedDate} дек в ${selectedTime} отправлена в Telegram`);
-      e.target.reset();
+    openAdminBtn.addEventListener('click', () => adminModal.classList.add('open'));
+    closeAdminBtn.addEventListener('click', () => adminModal.classList.remove('open'));
+    adminModal.addEventListener('click', (e) => {
+      if (e.target === adminModal) adminModal.classList.remove('open');
     });
 
-    // Демо-панель управления контентом
-    const modal = document.getElementById('adminModal');
-    document.getElementById('openAdminBtn').addEventListener('click', () => modal.classList.add('open'));
-    document.getElementById('closeAdminBtn').addEventListener('click', () => modal.classList.remove('open'));
-    document.getElementById('savePromoBtn').addEventListener('click', () => {
-      document.getElementById('promoTitle').textContent = document.getElementById('editPromoTitle').value;
-      document.getElementById('promoText').textContent = document.getElementById('editPromoText').value;
-      modal.classList.remove('open');
-      showToast('Акция обновлена на сайте за 1 секунду');
-    });
+    saveOfferBtn.addEventListener('click', () => {
+      const newBadge = document.getElementById('adminBadgeInput').value.trim() || 'Акция';
+      const newText = document.getElementById('adminOfferInput').value.trim();
+      if (!newText) return;
 
-    renderServices();
-    renderDates();
-    renderTimes();
-    submitBtnEl.textContent = `Подтвердить запись · ${selectedService.price}`;
+      document.getElementById('offerBadge').textContent = newBadge;
+      document.getElementById('offerText').textContent = newText;
+      adminModal.classList.remove('open');
+
+      const banner = document.getElementById('offerBanner');
+      banner.classList.add('flash');
+      setTimeout(() => banner.classList.remove('flash'), 700);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Акция обновлена через Telegram-бота SKOV');
+    });
   </script>
 </body>
 </html>
