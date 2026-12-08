@@ -9,7 +9,7 @@ const CLINICAL_CONCERNS = [
     duration: '60 минут',
     recovery: '1–3 дня',
     price: 'от 25 000 ₽',
-    image: 'images/doctor-smolina.jpg',
+    image: 'doctor-smolina.jpg',
     fallbackLabel: 'Протокол APTOS Excellence Visage · Смолина Н.В.'
   },
   {
@@ -22,7 +22,7 @@ const CLINICAL_CONCERNS = [
     duration: '40 минут',
     recovery: 'Без реабилитации',
     price: 'от 4 200 ₽',
-    image: 'images/skinhale-neck.jpg',
+    image: 'skinhale-neck.jpg',
     fallbackLabel: 'Газожидкостная биоревитализация SkinHale'
   },
   {
@@ -35,7 +35,7 @@ const CLINICAL_CONCERNS = [
     duration: '45 минут',
     recovery: '2–3 дня лёгкий отёк',
     price: '14 000 ₽',
-    image: 'images/belotero-lips.jpg',
+    image: 'belotero-lips.jpg',
     fallbackLabel: 'Контурная пластика Belotero Lips'
   },
   {
@@ -48,7 +48,7 @@ const CLINICAL_CONCERNS = [
     duration: '45 минут',
     recovery: 'Без реабилитации',
     price: 'от 4 500 ₽',
-    image: 'images/icoone-body.jpg',
+    image: 'icoone-body.jpg',
     fallbackLabel: 'Аппаратная платформа Icoone Laser'
   },
   {
@@ -61,7 +61,7 @@ const CLINICAL_CONCERNS = [
     duration: '35 минут',
     recovery: 'Без реабилитации',
     price: 'от 2 000 ₽',
-    image: 'images/innovation-ipl.jpg',
+    image: 'innovation-ipl.jpg',
     fallbackLabel: 'Лазерное фотоомоложение Innovation Pro'
   }
 ];
@@ -170,5 +170,26 @@ const CLINICAL_SERVICES = [
     duration: '45 мин',
     device: 'Трихоскопия + мезококтейли',
     details: 'Диагностика состояния волосяных фолликулов, терапия выпадения волос и себорейного дерматита.'
+  }
+];
+
+const DEFAULT_REVIEWS = [
+  {
+    procedure: 'Контурная пластика · Belotero Lips',
+    text: 'Очень боялась неестественного объёма, но Наталья Владимировна сделала всё ювелирно. Перед процедурой показала запечатанную коробку препарата и срок годности. Губы выглядят максимально естественно и увлажнённо.',
+    author: 'Елена К.',
+    role: 'Пациент клиники'
+  },
+  {
+    procedure: 'Аппаратный курс · Icoone Laser',
+    text: 'Прошла курс из 5 процедур у Ирины. Никаких синяков, очень комфортно, при этом объёмы и отёчность ушли уже после второго сеанса. Удобно, что можно спокойно записаться на вечер после работы.',
+    author: 'Мария С.',
+    role: 'Пациент клиники'
+  },
+  {
+    procedure: 'Лифтинг · Exilis BTL + REVIXAN',
+    text: 'Хожу в Bella Medica уже третий год. Нравится врачебный подход — никогда не навязывают лишнего, всё по показаниям. После РФ-лифтинга овал реально подтянулся, а купол REVIXAN отлично снимает покраснения.',
+    author: 'Ольга Д.',
+    role: 'Постоянный пациент'
   }
 ];
