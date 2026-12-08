@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap');
 
 :root {
-  /* Obsidian & Champagne Luxury Palette */
   --bg-obsidian: #0E0D0C;
   --bg-obsidian-elevated: #171513;
   --bg-silk: #F4F1EA;
@@ -17,7 +16,6 @@
 
   --accent-gold: #C5A67C;
   --accent-gold-hover: #D8BC94;
-  --accent-gold-dim: rgba(197, 166, 124, 0.15);
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -44,7 +42,6 @@ html {
 body {
   background: var(--bg-silk);
   overflow-x: hidden;
-  padding-bottom: 0;
 }
 
 .container {
@@ -54,7 +51,7 @@ body {
   padding: 0 22px;
 }
 
-/* Top Announcement Bar — Deep Bronze Strip */
+/* Top Announcement Bar */
 .ticker-bar {
   background: #1B1815;
   border-bottom: 1px solid var(--line-dark);
@@ -97,7 +94,6 @@ body {
   font-size: 12.5px;
   font-weight: 300;
   color: var(--ink-light);
-  letter-spacing: 0.01em;
 }
 
 .ticker-action {
@@ -121,7 +117,7 @@ body {
   border-color: var(--ink-light);
 }
 
-/* Dark Glassmorphic Header */
+/* Header */
 .site-header {
   position: sticky;
   top: 0;
@@ -165,13 +161,13 @@ body {
 
 .desktop-nav {
   display: none;
-  gap: 34px;
+  gap: 26px;
 }
 
 .desktop-nav a {
   text-decoration: none;
   color: var(--ink-light-muted);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 400;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -185,7 +181,7 @@ body {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
 }
 
 .header-phone {
@@ -193,7 +189,6 @@ body {
   text-decoration: none;
   color: var(--ink-light);
   font-size: 13px;
-  font-weight: 400;
   letter-spacing: 0.04em;
 }
 
@@ -216,14 +211,11 @@ body {
   color: var(--bg-obsidian);
 }
 
-/* =========================================================
-   HERO SECTION — DARK OBSIDIAN EDITORIAL
-   ========================================================= */
+/* Hero Section */
 .hero-section {
   background: var(--bg-obsidian);
   color: var(--ink-light);
   padding: 32px 0 72px;
-  position: relative;
 }
 
 .hero-topline {
@@ -259,7 +251,6 @@ body {
   font-size: 42px;
   font-weight: 400;
   line-height: 1.06;
-  letter-spacing: -0.01em;
   color: var(--ink-light);
   margin-bottom: 22px;
 }
@@ -267,7 +258,6 @@ body {
 .hero-headline em {
   font-style: italic;
   color: var(--accent-gold);
-  font-weight: 400;
 }
 
 .hero-lead {
@@ -372,7 +362,6 @@ body {
   display: block;
   font-family: var(--font-serif);
   font-size: 28px;
-  font-weight: 400;
   color: var(--accent-gold);
   line-height: 1.1;
 }
@@ -386,7 +375,6 @@ body {
   margin-top: 5px;
 }
 
-/* Portrait Frame on Dark Background */
 .editorial-frame {
   background: var(--bg-obsidian-elevated);
   border: 1px solid var(--line-dark);
@@ -447,9 +435,7 @@ body {
   white-space: nowrap;
 }
 
-/* =========================================================
-   LIGHT SILK SECTIONS (CONCIERGE & PRICE LEDGER)
-   ========================================================= */
+/* Light Silk Sections */
 .section-bordered {
   padding: 72px 0;
   background: var(--bg-silk);
@@ -638,7 +624,7 @@ body {
   color: var(--ink-dark);
 }
 
-/* Price Ledger */
+/* Price Ledger & Courses */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -714,7 +700,6 @@ body {
 .row-price {
   font-size: 16px;
   font-weight: 500;
-  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -767,9 +752,228 @@ body {
   color: var(--ink-dark);
 }
 
-/* =========================================================
-   STANDARDS GALLERY — BACK TO OBSIDIAN LUXURY
-   ========================================================= */
+.course-offer-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--bg-paper);
+  border: 1px solid rgba(154, 123, 79, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.course-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9A7B4F;
+}
+
+.course-val {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-dark);
+}
+
+.course-save {
+  font-size: 12px;
+  color: var(--ink-dark-muted);
+}
+
+/* Offers Showcase */
+.offers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.offer-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--line-light);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.offer-card--featured {
+  background: var(--bg-obsidian);
+  border-color: rgba(197, 166, 124, 0.35);
+  color: var(--ink-light);
+}
+
+.offer-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.offer-pill {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9A7B4F;
+  border: 1px solid rgba(154, 123, 79, 0.35);
+  padding: 4px 10px;
+}
+
+.offer-card--featured .offer-pill {
+  color: var(--accent-gold);
+  border-color: rgba(197, 166, 124, 0.45);
+}
+
+.offer-expiry {
+  font-size: 11px;
+  color: var(--ink-dark-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.offer-card--featured .offer-expiry {
+  color: var(--ink-light-muted);
+}
+
+.offer-card-title {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.offer-card-desc {
+  font-size: 13.5px;
+  font-weight: 300;
+  color: var(--ink-dark-muted);
+}
+
+.offer-card--featured .offer-card-desc {
+  color: var(--ink-light-muted);
+}
+
+.offer-card-bottom {
+  padding-top: 18px;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.offer-card--featured .offer-card-bottom {
+  border-top-color: var(--line-dark);
+}
+
+.offer-price-main {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.offer-card--featured .offer-price-main {
+  color: var(--accent-gold);
+}
+
+.offer-price-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-dark-muted);
+  margin-top: 2px;
+}
+
+.offer-card--featured .offer-price-sub {
+  color: var(--ink-light-muted);
+}
+
+.offer-btn-dark {
+  border-color: var(--ink-dark);
+  color: var(--ink-dark);
+}
+
+.offer-btn-dark:hover {
+  background: var(--ink-dark);
+  color: var(--accent-gold);
+}
+
+/* Specialists */
+.specialists-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.specialist-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--line-light);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.specialist-photo {
+  aspect-ratio: 4 / 4;
+  background: #1E1C19;
+  overflow: hidden;
+}
+
+.specialist-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.specialist-body {
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.specialist-name {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.specialist-roles {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #9A7B4F;
+}
+
+.specialist-bio {
+  font-size: 13.5px;
+  font-weight: 300;
+  color: var(--ink-dark-muted);
+}
+
+.credentials-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+
+.cred-chip {
+  font-size: 11px;
+  color: var(--ink-dark);
+  background: var(--bg-silk);
+  border: 1px solid var(--line-light);
+  padding: 5px 10px;
+}
+
+/* Standards Gallery — Obsidian */
 #standards {
   background: var(--bg-obsidian);
   color: var(--ink-light);
@@ -847,9 +1051,142 @@ body {
   color: var(--ink-light-muted);
 }
 
-/* =========================================================
-   FOOTER — DARK ARCHITECTURAL
-   ========================================================= */
+/* Reviews & Map */
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-paper);
+  border: 1px solid var(--line-light);
+  padding: 12px 18px;
+}
+
+.rating-score {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-dark);
+}
+
+.rating-stars {
+  color: #C5A67C;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.rating-meta {
+  font-size: 11px;
+  color: var(--ink-dark-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.review-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--line-light);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.review-proc {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9A7B4F;
+}
+
+.review-stars {
+  color: #C5A67C;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.review-text {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--ink-dark);
+  line-height: 1.65;
+}
+
+.review-author {
+  font-size: 12.5px;
+  color: var(--ink-dark-muted);
+}
+
+.section-map {
+  padding: 64px 0;
+  background: var(--bg-paper);
+  border-top: 1px solid var(--line-light);
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.map-note {
+  font-size: 14.5px;
+  font-weight: 300;
+  color: var(--ink-dark-muted);
+  margin-bottom: 22px;
+}
+
+.map-directions {
+  border-top: 1px solid var(--line-light);
+}
+
+.dir-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dir-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9A7B4F;
+}
+
+.dir-val {
+  font-size: 13.5px;
+  color: var(--ink-dark);
+}
+
+.map-frame-wrap {
+  min-height: 320px;
+  border: 1px solid var(--line-light);
+  background: var(--bg-silk);
+  overflow: hidden;
+  filter: grayscale(35%) contrast(1.04);
+}
+
+/* Footer */
 .site-footer {
   background: #090807;
   color: var(--ink-light);
@@ -871,7 +1208,6 @@ body {
 
 .footer-strong {
   font-size: 16px;
-  font-weight: 400;
   color: var(--ink-light);
   margin-bottom: 4px;
 }
@@ -928,11 +1264,6 @@ body {
   gap: 10px;
   cursor: pointer;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.25s;
-}
-
-.skov-control-pill:hover {
-  border-color: var(--accent-gold);
 }
 
 .pulse-indicator {
@@ -942,9 +1273,7 @@ body {
   background: var(--accent-gold);
 }
 
-/* =========================================================
-   SLIDE-OVER DRAWERS
-   ========================================================= */
+/* Slide-Over Drawers */
 .drawer-overlay {
   position: fixed;
   inset: 0;
@@ -1034,7 +1363,6 @@ body {
   gap: 12px;
   text-align: left;
   cursor: pointer;
-  transition: all 0.2s;
 }
 
 .choice-item.selected {
@@ -1196,6 +1524,18 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Smooth Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (min-width: 860px) {
   .desktop-nav {
     display: flex;
@@ -1236,11 +1576,18 @@ body {
     grid-template-columns: 1.4fr 0.6fr;
     align-items: center;
   }
-  .gallery-triptych {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  .offers-grid,
+  .gallery-triptych,
+  .reviews-grid,
   .footer-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .specialists-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .map-layout {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 44px;
   }
   .footer-legal {
     flex-direction: row;
