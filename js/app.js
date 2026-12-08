@@ -393,17 +393,6 @@ function renderReviews(list) {
   `).join('');
 }
 
-function initClinicMap() {
-  const mapEl = document.getElementById('clinicMap');
-  if (!mapEl || typeof L === 'undefined') return;
-  const coords = [56.8654, 53.2088];
-  const map = L.map('clinicMap', { scrollWheelZoom: false }).setView(coords, 16);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap'
-  }).addTo(map);
-  L.marker(coords).addTo(map).bindPopup('<b>Bella Medica</b><br>ул. Пушкинская, 286<br>Вход со стороны 10 лет Октября').openPopup();
-}
-
 function showToastBanner(msg) {
   const toast = document.getElementById('toastBanner');
   toast.textContent = msg;
@@ -434,7 +423,7 @@ async function initSite() {
 
   renderConcierge();
   renderPriceLedger();
-  initClinicMap();
+
   initScrollReveal();
 }
 
