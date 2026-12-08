@@ -161,6 +161,14 @@ function openAdminDrawer() {
 function forceCloseDrawers() {
   document.getElementById('bookingOverlay').classList.remove('open');
   document.getElementById('adminOverlay').classList.remove('open');
+  const policy = document.getElementById('policyOverlay');
+  if (policy) policy.classList.remove('open');
+}
+
+function openPolicyDrawer(e) {
+  if (e) e.preventDefault();
+  document.getElementById('policyOverlay').classList.add('open');
+}
 }
 
 function closeAllDrawers(e) {
@@ -181,6 +189,7 @@ function renderBookingStep() {
   const body = document.getElementById('bookingDrawerBody');
 
   if (bookingState.step === 1) {
+    <span>Я соглашаюсь на обработку персональных данных в соответствии с <a href="#" onclick="openPolicyDrawer(event)" style="color:var(--ink-dark);text-decoration:underline;">Политикой конфиденциальности (152-ФЗ)</a> клиники «Bella Medica».</span>
     const dirs = [
       { key: 'hardware', name: 'Аппаратная косметология', sub: 'Icoone Laser, Exilis BTL, SkinHale, Innovation Pro' },
       { key: 'injection', name: 'Инъекционные методики', sub: 'Radiesse, Belotero Lips, нити APTOS, ботулинотерапия' },
