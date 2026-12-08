@@ -11,7 +11,7 @@
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
     "name": "Bella Medica",
-    "url": "https://bella-medica.com",
+    "url": "https://bella-medicaprot.skovtech.ru",
     "telephone": "+7-980-042-66-32",
     "address": {
       "@type": "PostalAddress",
@@ -55,6 +55,7 @@
         <a href="#protocols">Прайс и курсы</a>
         <a href="#offers">Акции</a>
         <a href="#specialists">Врачи</a>
+        <a href="#certificates">Сертификаты</a>
         <a href="#reviews">Отзывы</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -66,6 +67,17 @@
         </button>
       </div>
     </div>
+
+    <!-- Mobile Horizontal Scroll Nav -->
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <a href="#concierge">Подбор</a>
+      <a href="#protocols">Прайс</a>
+      <a href="#offers">Акции</a>
+      <a href="#specialists">Врачи</a>
+      <a href="#certificates">Сертификаты</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
   </header>
 
   <!-- Editorial Hero Section -->
@@ -253,6 +265,22 @@
           </div>
         </article>
       </div>
+
+      <!-- Gift Certificate Banner -->
+      <div class="gift-banner">
+        <div>
+          <span class="eyebrow" style="color:var(--accent-gold);">Подарок со смыслом</span>
+          <h3 class="gift-title">Подарочные сертификаты Bella Medica</h3>
+          <p class="gift-desc">
+            Именной бумажный сертификат в фирменном конверте или электронный сертификат за 5 минут — на любую сумму (3 000 ₽, 5 000 ₽, 10 000 ₽) или конкретную процедуру.
+          </p>
+        </div>
+        <div class="gift-actions">
+          <button type="button" class="btn-solid" onclick="openBookingDrawer('Подарочный сертификат Bella Medica', 'от 3 000 ₽')">
+            Заказать сертификат
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -300,7 +328,7 @@
         <article class="specialist-card">
           <div class="specialist-photo">
             <img
-              src="icoone-body.jpg"
+              src="revixan-led.jpg"
               alt="Специалист клиники Ирина"
               onerror="handleImgFallback(this, 'Ирина · Специалист аппаратной эстетики')"
             />
@@ -327,7 +355,7 @@
     </div>
   </section>
 
-  <!-- 05. Clinical Provenance & Gallery Strip -->
+  <!-- 05. Clinical Provenance & License Block -->
   <section id="standards" class="section-bordered">
     <div class="container">
       <div class="section-header-split">
@@ -344,9 +372,9 @@
         <article class="triptych-item">
           <div class="triptych-img">
             <img
-               src="skinhale-neck.jpg"
-              alt="Демонстрация сертифицированного препарата Belotero Lips"
-              onerror="handleImgFallback(this, 'Контроль подлинности · Belotero Lips')"
+              src="skinhale-neck.jpg"
+              alt="Безынъекционная система SkinHale в Bella Medica"
+              onerror="handleImgFallback(this, 'Контроль подлинности · Оригинальные составы')"
             />
           </div>
           <div class="triptych-meta">
@@ -374,17 +402,31 @@
         <article class="triptych-item">
           <div class="triptych-img">
             <img
-              src="revixan-led.jpg"
-              alt="Фотодинамическая терапия REVIXAN"
-              onerror="handleImgFallback(this, 'Фотодинамическая терапия REVIXAN')"
+              src="innovation-ipl.jpg"
+              alt="Лазерное фотоомоложение Innovation Pro"
+              onerror="handleImgFallback(this, 'Лазерное фотоомоложение Innovation Pro')"
             />
           </div>
           <div class="triptych-meta">
             <span class="triptych-index">III. Клеточное восстановление</span>
             <h3>Реабилитация без выпадения из ритма</h3>
-            <p>Сочетаем инъекционные методики с фотодинамической терапией REVIXAN для быстрого заживления и ровного тона.</p>
+            <p>Сочетаем инъекционные методики с фотодинамической терапией REVIXAN и лазерными протоколами для ровного тона.</p>
           </div>
         </article>
+      </div>
+
+      <!-- License & Certificates Verification Strip -->
+      <div id="certificates" class="license-bar">
+        <div class="license-info">
+          <span class="eyebrow" style="color:var(--accent-gold);">Официальная медицинская деятельность</span>
+          <h3 class="license-title">Медицинская лицензия № ЛО-18-01-002518 и сертификаты специалистов</h3>
+          <p class="license-sub">
+            Выдана Министерством здравоохранения Удмуртской Республики от 11.09.2018 · ИП Смолина Н.В. (ИНН 183309393902). Все специалисты ежегодно подтверждают квалификацию.
+          </p>
+        </div>
+        <button type="button" class="btn-editorial" onclick="openLicenseDrawer()">
+          Проверить лицензию и дипломы
+        </button>
       </div>
     </div>
   </section>
@@ -471,9 +513,16 @@
         </div>
 
         <div class="footer-col">
-          <span class="eyebrow">Связь и запись</span>
+          <span class="eyebrow">Быстрая связь и запись</span>
           <p><a href="tel:+79800426632" class="footer-phone">+7 (980) 042-66-32</a></p>
-          <p class="footer-muted">Синхронизация расписания с DIKIDI · Прямая запись онлайн</p>
+          <div class="footer-links-row">
+            <a href="https://dikidi.ru/ru/profile/bellamedica_981822" target="_blank" rel="noopener" class="footer-chip-link">
+              Онлайн-окна в DIKIDI
+            </a>
+            <a href="https://t.me/+79800426632" target="_blank" rel="noopener" class="footer-chip-link">
+              Написать в Telegram
+            </a>
+          </div>
         </div>
       </div>
 
@@ -508,6 +557,45 @@
       </div>
 
       <div class="drawer-body" id="bookingDrawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Slide-Over Drawer: Medical License & Credentials -->
+  <div class="drawer-overlay" id="licenseOverlay" onclick="closeAllDrawers(event)">
+    <aside class="drawer-panel" aria-label="Медицинская лицензия и сертификаты">
+      <div class="drawer-top">
+        <div>
+          <span class="eyebrow">Реестр Росздравнадзора</span>
+          <h3 class="drawer-title">Лицензия и квалификация</h3>
+        </div>
+        <button type="button" class="drawer-close" onclick="forceCloseDrawers()" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="drawer-body" style="font-size:13.5px;color:var(--ink-dark-muted);line-height:1.65;">
+        <div style="background:var(--bg-paper);border:1px solid var(--line-light);padding:18px;margin-bottom:16px;">
+          <div class="eyebrow">Лицензия на медицинскую деятельность</div>
+          <p style="color:var(--ink-dark);font-weight:500;margin-bottom:6px;">№ ЛО-18-01-002518 от 11 сентября 2018 г.</p>
+          <p>Выдана Министерством здравоохранения Удмуртской Республики. Разрешённые виды работ (услуг): косметология, дерматовенерология, сестринское дело в косметологии.</p>
+        </div>
+
+        <div style="background:var(--bg-paper);border:1px solid var(--line-light);padding:18px;margin-bottom:16px;">
+          <div class="eyebrow">Реквизиты клиники</div>
+          <p><strong>Наименование:</strong> ИП Смолина Наталья Владимировна</p>
+          <p><strong>ИНН:</strong> 183309393902 · <strong>ОГРНИП:</strong> 318183200049642</p>
+          <p><strong>Адрес оказания услуг:</strong> 426008, Удмуртская Республика, г. Ижевск, ул. Пушкинская, д. 286</p>
+        </div>
+
+        <div style="background:var(--bg-paper);border:1px solid var(--line-light);padding:18px;margin-bottom:20px;">
+          <div class="eyebrow">Сертификация специалистов</div>
+          <ul style="padding-left:18px;color:var(--ink-dark);font-size:13px;">
+            <li style="margin-bottom:6px;">Высшее медицинское образование (ИГМА), ординатура по дерматовенерологии и косметологии</li>
+            <li style="margin-bottom:6px;">Сертифицированный тренер и специалист по нитевым методам APTOS</li>
+            <li style="margin-bottom:6px;">Официальная аттестация Merz Aesthetics (Radiesse, Belotero, Ксеомин)</li>
+            <li>Сертификация по аппаратным платформам Icoone Laser, BTL Exilis, REVIXAN</li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn-solid" style="width:100%;" onclick="forceCloseDrawers()">Закрыть</button>
+      </div>
     </aside>
   </div>
 
