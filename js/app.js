@@ -1,18 +1,12 @@
-// Конфигурация уведомлений о заявках (можно включить прямой пуш в Telegram-чат админа)
-const TELEGRAM_CONFIG = {
-  enabled: false, // Поставь true, когда впишешь токен бота и ID чата Натальи/админа
-  botToken: 'YOUR_BOT_TOKEN',
-  chatId: 'YOUR_ADMIN_CHAT_ID'
-};
+const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxFZZ8S3ZOYza5cDpFcK2BACAA8lQyKjhSmqE_1RFMzTf2BoFHM125uXM2thIx8tl7G5w/exec';
 
-// Заглушка на случай, если фото ещё не загружено в папку /images
 function handleImgFallback(imgEl, label) {
   const wrapper = imgEl.parentElement;
   if (!wrapper) return;
   wrapper.innerHTML = `<div class="img-fallback-card"><span>${label}</span></div>`;
 }
 
-// 1. Клинический навигатор по задачам пациента
+// 1. Клинический навигатор по задачам
 let activeConcernId = CLINICAL_CONCERNS[0].id;
 
 function renderConcierge() {
@@ -73,7 +67,7 @@ function selectConcern(id) {
   renderConcierge();
 }
 
-// 2. Реестр процедур и актуальный прайс (аккордеон)
+// 2. Реестр процедур, прайс и абонементы
 let activeFilter = 'all';
 let openServiceId = CLINICAL_SERVICES[0].id;
 
@@ -104,6 +98,17 @@ function renderPriceLedger() {
               <span><strong>Длительность:</strong> ${srv.duration}</span>
               <span><strong>Оборудование / Препарат:</strong> ${srv.device}</span>
             </div>
+            ${srv.course ? `
+              <div class="course-offer-box">
+                <div>
+                  <div class="course-label">Выгодный абонемент · ${srv.course.label}</div>
+                  <div class="course-val">${srv.course.price} <span class="course-save">(${srv.course.saving})</span></div>
+                </div>
+                <button type="button" class="btn-solid" style="padding:10px 16px;" onclick="openBookingDrawer('${srv.title} (${srv.course.label})', '${srv.course.price}')">
+                  Выбрать курс
+                </button>
+              </div>
+            ` : ''}
           </div>
           <div style="text-align:right;">
             <button
@@ -111,7 +116,7 @@ function renderPriceLedger() {
               class="btn-editorial"
               onclick="openBookingDrawer('${srv.title}', '${srv.price}')"
             >
-              Выбрать время
+              Запись на 1 сеанс
             </button>
           </div>
         </div>
@@ -232,7 +237,7 @@ function renderBookingStep() {
       </div>
     `;
   } else if (bookingState.step === 3) {
-    const dates = ['Сегодня', 'Завтра', 'Ср, 9 дек', 'Чт, 10 дек'];
+    const dates = ['Сегодня', 'Завтра', 'Чт, 10 дек', 'Пт, 11 дек'];
     const times = ['10:00', '12:00', '14:00', '16:00', '17:30', '19:00'];
     body.innerHTML = `
       <span class="eyebrow">Шаг 3 из 4 · Дата и время</span>
@@ -341,31 +346,24 @@ async function confirmBooking() {
   bookingState.name = name;
   bookingState.phone = phone;
 
-  // Отправка заявки в Telegram-чат клиники (если включено в TELEGRAM_CONFIG)
-  if (TELEGRAM_CONFIG.enabled) {
-    const msg = [
-      '✨ <b>Новая заявка с сайта Bella Medica</b>',
-      `👤 <b>Пациент:</b> ${name}`,
-      `📞 <b>Телефон:</b> ${phone}`,
-      `💉 <b>Процедура:</b> ${bookingState.service} (${bookingState.price})`,
-      `🗓 <b>Желаемое время:</b> ${bookingState.date}, ${bookingState.time}`,
-      '',
-      '🔗 <a href="https://dikidi.ru/ru/profile/bellamedica_981822">Открыть расписание в DIKIDI</a>'
-    ].join('\n');
-
+  if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.startsWith('https://')) {
     try {
-      await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
+      await fetch(GAS_WEBAPP_URL, {
         method: 'POST',
+        mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          chat_id: TELEGRAM_CONFIG.chatId,
-          text: msg,
-          parse_mode: 'HTML',
-          disable_web_page_preview: true
+          source: 'website_booking',
+          name: bookingState.name,
+          phone: bookingState.phone,
+          service: bookingState.service,
+          price: bookingState.price,
+          date: bookingState.date,
+          time: bookingState.time
         })
       });
     } catch (e) {
-      console.error('Ошибка отправки в Telegram:', e);
+      console.error('Ошибка отправки заявки:', e);
     }
   }
 
@@ -373,14 +371,29 @@ async function confirmBooking() {
   renderBookingStep();
 }
 
-// 4. Демо-пульт SKOV на встрече
+// 4. Синхронизация оффера (верхняя полоска + карточка акции)
+function syncOfferDOM(tag, text) {
+  const tTag = document.getElementById('tickerTag');
+  const tText = document.getElementById('tickerText');
+  const fTag = document.getElementById('featuredOfferTag');
+  const fTitle = document.getElementById('featuredOfferTitle');
+  const dTag = document.getElementById('demoTagInput');
+  const dText = document.getElementById('demoTextInput');
+
+  if (tTag) tTag.textContent = tag;
+  if (tText) tText.textContent = text;
+  if (fTag) fTag.textContent = tag;
+  if (fTitle) fTitle.textContent = text;
+  if (dTag) dTag.value = tag;
+  if (dText) dText.value = text;
+}
+
 function applyLiveOffer() {
   const tagVal = document.getElementById('demoTagInput').value.trim() || 'Акция';
   const textVal = document.getElementById('demoTextInput').value.trim();
   if (!textVal) return;
 
-  document.getElementById('tickerTag').textContent = tagVal;
-  document.getElementById('tickerText').textContent = textVal;
+  syncOfferDOM(tagVal, textVal);
   forceCloseDrawers();
 
   const bar = document.getElementById('tickerBar');
@@ -397,25 +410,20 @@ function showToastBanner(msg) {
   setTimeout(() => toast.classList.remove('visible'), 2600);
 }
 
-// 5. Динамическая загрузка data.json + плавное проявление блоков
+// 5. Инициализация, подгрузка из Google Apps Script и scroll-анимации
 async function initSite() {
-  try {
-    const res = await fetch('data.json?v=' + Date.now());
-    if (res.ok) {
-      const remoteData = await res.json();
-      if (remoteData.offer) {
-        document.getElementById('tickerTag').textContent = remoteData.offer.tag;
-        document.getElementById('tickerText').textContent = remoteData.offer.text;
-        document.getElementById('demoTagInput').value = remoteData.offer.tag;
-        document.getElementById('demoTextInput').value = remoteData.offer.text;
+  if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.startsWith('https://')) {
+    try {
+      const res = await fetch(GAS_WEBAPP_URL);
+      if (res.ok) {
+        const remoteData = await res.json();
+        if (remoteData.offer && remoteData.offer.text) {
+          syncOfferDOM(remoteData.offer.tag, remoteData.offer.text);
+        }
       }
-      if (Array.isArray(remoteData.services) && remoteData.services.length) {
-        CLINICAL_SERVICES.length = 0;
-        CLINICAL_SERVICES.push(...remoteData.services);
-      }
+    } catch (err) {
+      console.log('Используется локальный оффер');
     }
-  } catch (err) {
-    console.log('Локальный режим без сервера: используются данные из js/data.js');
   }
 
   renderConcierge();
@@ -424,7 +432,7 @@ async function initSite() {
 }
 
 function initScrollReveal() {
-  const targets = document.querySelectorAll('.section-bordered, .triptych-item, .editorial-frame');
+  const targets = document.querySelectorAll('.section-bordered, .triptych-item, .editorial-frame, .review-card, .offer-card');
   targets.forEach(el => el.classList.add('reveal-on-scroll'));
 
   const observer = new IntersectionObserver((entries) => {
@@ -434,7 +442,7 @@ function initScrollReveal() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
 
   targets.forEach(el => observer.observe(el));
 }
