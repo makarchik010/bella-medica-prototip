@@ -24,12 +24,14 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
 
-  <!-- Top Live Announcement Bar (Managed via SKOV Telegram Bot) -->
+  <!-- Top Live Announcement Bar -->
   <div class="ticker-bar" id="tickerBar">
     <div class="container ticker-inner">
       <div class="ticker-left">
@@ -406,50 +408,11 @@
         </div>
       </div>
 
-      <div class="reviews-grid">
-        <article class="review-card">
-          <div class="review-top">
-            <span class="review-proc">Контурная пластика · Belotero Lips</span>
-            <span class="review-stars">★★★★★</span>
-          </div>
-          <p class="review-text">
-            «Очень боялась неестественного объёма, но Наталья Владимировна сделала всё ювелирно. Перед процедурой показала запечатанную коробку препарата и срок годности. Губы выглядят максимально естественно и увлажнённо».
-          </p>
-          <div class="review-author">
-            <strong>Елена К.</strong> · Пациент клиники
-          </div>
-        </article>
-
-        <article class="review-card">
-          <div class="review-top">
-            <span class="review-proc">Аппаратный курс · Icoone Laser</span>
-            <span class="review-stars">★★★★★</span>
-          </div>
-          <p class="review-text">
-            «Прошла курс из 5 процедур у Ирины. Никаких синяков, очень комфортно, при этом объёмы и отёчность ушли уже после второго сеанса. Удобно, что можно спокойно записаться на вечер после работы».
-          </p>
-          <div class="review-author">
-            <strong>Мария С.</strong> · Пациент клиники
-          </div>
-        </article>
-
-        <article class="review-card">
-          <div class="review-top">
-            <span class="review-proc">Лифтинг · Exilis BTL + REVIXAN</span>
-            <span class="review-stars">★★★★★</span>
-          </div>
-          <p class="review-text">
-            «Хожу в Bella Medica уже третий год. Нравится врачебный подход — никогда не навязывают лишнего, всё по показаниям. После РФ-лифтинга овал реально подтянулся, а купол REVIXAN отлично снимает покраснения».
-          </p>
-          <div class="review-author">
-            <strong>Ольга Д.</strong> · Постоянный пациент
-          </div>
-        </article>
-      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
     </div>
   </section>
 
-  <!-- Interactive Map & How to Find Us -->
+  <!-- Interactive Map & How to Find Us (No Ads) -->
   <section class="section-map">
     <div class="container">
       <div class="map-layout">
@@ -480,14 +443,7 @@
         </div>
 
         <div class="map-frame-wrap">
-          <iframe
-            src="https://yandex.ru/map-widget/v1/?text=Ижевск%2C%20улица%20Пушкинская%2C%20286&z=16"
-            width="100%"
-            height="100%"
-            frameborder="0"
-            loading="lazy"
-            title="Карта проезда в клинику Bella Medica, Ижевск"
-          ></iframe>
+          <div id="clinicMap" style="width:100%;height:100%;min-height:340px;"></div>
         </div>
       </div>
     </div>
@@ -526,12 +482,6 @@
     </div>
   </footer>
 
-  <!-- Floating SKOV Control Pill -->
-  <button type="button" class="skov-control-pill" onclick="openAdminDrawer()">
-    <span class="pulse-indicator"></span>
-    <span>Пульт управления SKOV</span>
-  </button>
-
   <!-- Slide-Over Drawer: Online Booking -->
   <div class="drawer-overlay" id="bookingOverlay" onclick="closeAllDrawers(event)">
     <aside class="drawer-panel" aria-label="Онлайн-запись в клинику">
@@ -551,43 +501,6 @@
       </div>
 
       <div class="drawer-body" id="bookingDrawerBody"></div>
-    </aside>
-  </div>
-
-  <!-- Slide-Over Drawer: SKOV Telegram Bot Live Simulator -->
-  <div class="drawer-overlay" id="adminOverlay" onclick="closeAllDrawers(event)">
-    <aside class="drawer-panel" aria-label="Демо-панель администратора SKOV">
-      <div class="drawer-top">
-        <div>
-          <span class="eyebrow" style="color:var(--accent-gold);">Telegram-бот SKOV · Live Demo</span>
-          <h3 class="drawer-title">Управление контентом клиники</h3>
-        </div>
-        <button type="button" class="drawer-close" onclick="forceCloseDrawers()" aria-label="Закрыть">✕</button>
-      </div>
-
-      <div class="drawer-body">
-        <p class="admin-intro">
-          Администратор клиники меняет акции и спецпредложения прямо из Telegram без входа в сложные конструкторы. Изменения мгновенно появляются на сайте.
-        </p>
-
-        <div class="field-block">
-          <label class="field-label" for="demoTagInput">Плашка над акцией</label>
-          <input type="text" id="demoTagInput" class="field-input" value="Декабрьский протокол" />
-        </div>
-
-        <div class="field-block">
-          <label class="field-label" for="demoTextInput">Текст предложения на главной</label>
-          <textarea id="demoTextInput" class="field-input" rows="3">Курс вакуумно-роликового массажа Icoone Laser (5 сеансов) + консультация главврача со скидкой 15%</textarea>
-        </div>
-
-        <button type="button" class="btn-solid" style="width:100%;" onclick="applyLiveOffer()">
-          Опубликовать на сайте сейчас
-        </button>
-
-        <div class="admin-note">
-          В продакшн-версии это работает через защищённый Telegram-бот и Google Apps Script: нажали кнопку в боте — сайт обновился за 1 секунду.
-        </div>
-      </div>
     </aside>
   </div>
 
@@ -611,7 +524,7 @@
     </aside>
   </div>
 
-  <div class="toast-banner" id="toastBanner">Сайт обновлён через бота SKOV</div>
+  <div class="toast-banner" id="toastBanner">Уведомление</div>
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
