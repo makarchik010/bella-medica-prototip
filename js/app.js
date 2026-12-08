@@ -1,11 +1,18 @@
-// Graceful image fallback if local file from VK isn't placed in /images yet
+// Конфигурация уведомлений о заявках (можно включить прямой пуш в Telegram-чат админа)
+const TELEGRAM_CONFIG = {
+  enabled: false, // Поставь true, когда впишешь токен бота и ID чата Натальи/админа
+  botToken: 'YOUR_BOT_TOKEN',
+  chatId: 'YOUR_ADMIN_CHAT_ID'
+};
+
+// Заглушка на случай, если фото ещё не загружено в папку /images
 function handleImgFallback(imgEl, label) {
   const wrapper = imgEl.parentElement;
   if (!wrapper) return;
   wrapper.innerHTML = `<div class="img-fallback-card"><span>${label}</span></div>`;
 }
 
-// 1. Diagnostic Concierge Logic
+// 1. Клинический навигатор по задачам пациента
 let activeConcernId = CLINICAL_CONCERNS[0].id;
 
 function renderConcierge() {
@@ -66,7 +73,7 @@ function selectConcern(id) {
   renderConcierge();
 }
 
-// 2. Price Ledger Accordion Logic
+// 2. Реестр процедур и актуальный прайс (аккордеон)
 let activeFilter = 'all';
 let openServiceId = CLINICAL_SERVICES[0].id;
 
@@ -127,7 +134,7 @@ document.querySelectorAll('.filter-link').forEach(btn => {
   });
 });
 
-// 3. Slide-Over Drawers & 4-Step Booking Logic
+// 3. Выезжающие шторки и пошаговая запись
 const bookingState = {
   step: 1,
   category: 'hardware',
@@ -148,14 +155,19 @@ function openBookingDrawer(serviceName, servicePrice) {
   } else {
     bookingState.step = 1;
   }
-  document.getElementById('adminOverlay').classList.remove('open');
+  forceCloseDrawers();
   document.getElementById('bookingOverlay').classList.add('open');
   renderBookingStep();
 }
 
 function openAdminDrawer() {
-  document.getElementById('bookingOverlay').classList.remove('open');
+  forceCloseDrawers();
   document.getElementById('adminOverlay').classList.add('open');
+}
+
+function openPolicyDrawer(e) {
+  if (e) e.preventDefault();
+  document.getElementById('policyOverlay').classList.add('open');
 }
 
 function forceCloseDrawers() {
@@ -163,12 +175,6 @@ function forceCloseDrawers() {
   document.getElementById('adminOverlay').classList.remove('open');
   const policy = document.getElementById('policyOverlay');
   if (policy) policy.classList.remove('open');
-}
-
-function openPolicyDrawer(e) {
-  if (e) e.preventDefault();
-  document.getElementById('policyOverlay').classList.add('open');
-}
 }
 
 function closeAllDrawers(e) {
@@ -189,7 +195,6 @@ function renderBookingStep() {
   const body = document.getElementById('bookingDrawerBody');
 
   if (bookingState.step === 1) {
-    <span>Я соглашаюсь на обработку персональных данных в соответствии с <a href="#" onclick="openPolicyDrawer(event)" style="color:var(--ink-dark);text-decoration:underline;">Политикой конфиденциальности (152-ФЗ)</a> клиники «Bella Medica».</span>
     const dirs = [
       { key: 'hardware', name: 'Аппаратная косметология', sub: 'Icoone Laser, Exilis BTL, SkinHale, Innovation Pro' },
       { key: 'injection', name: 'Инъекционные методики', sub: 'Radiesse, Belotero Lips, нити APTOS, ботулинотерапия' },
@@ -197,7 +202,7 @@ function renderBookingStep() {
     ];
     body.innerHTML = `
       <span class="eyebrow">Шаг 1 из 4 · Направление</span>
-      <p style="font-size:14px;color:var(--ink-secondary);margin-bottom:16px;">Выберите профиль специалиста или методику:</p>
+      <p style="font-size:14px;color:var(--ink-dark-muted);margin-bottom:16px;">Выберите профиль специалиста или методику:</p>
       ${dirs.map(d => `
         <button type="button" class="choice-item ${bookingState.category === d.key ? 'selected' : ''}" onclick="chooseBookingCat('${d.key}')">
           <div>
@@ -212,7 +217,7 @@ function renderBookingStep() {
     const list = CLINICAL_SERVICES.filter(s => s.category === bookingState.category);
     body.innerHTML = `
       <span class="eyebrow">Шаг 2 из 4 · Процедура</span>
-      <p style="font-size:14px;color:var(--ink-secondary);margin-bottom:16px;">Уточните желаемую процедуру:</p>
+      <p style="font-size:14px;color:var(--ink-dark-muted);margin-bottom:16px;">Уточните желаемую процедуру:</p>
       ${list.map(s => `
         <button type="button" class="choice-item ${bookingState.service === s.title ? 'selected' : ''}" onclick="chooseBookingProc('${s.title}', '${s.price}')">
           <div>
@@ -227,11 +232,11 @@ function renderBookingStep() {
       </div>
     `;
   } else if (bookingState.step === 3) {
-    const dates = ['Сегодня', 'Завтра', 'Пт, 11 дек', 'Сб, 12 дек'];
+    const dates = ['Сегодня', 'Завтра', 'Ср, 9 дек', 'Чт, 10 дек'];
     const times = ['10:00', '12:00', '14:00', '16:00', '17:30', '19:00'];
     body.innerHTML = `
       <span class="eyebrow">Шаг 3 из 4 · Дата и время</span>
-      <div style="background:var(--bg-paper);border:1px solid var(--line-hair);padding:12px 14px;margin-bottom:18px;font-size:13.5px;">
+      <div style="background:var(--bg-paper);border:1px solid var(--line-light);padding:12px 14px;margin-bottom:18px;font-size:13.5px;">
         <strong>${bookingState.service}</strong> · ${bookingState.price}
       </div>
       <div class="field-label">Предпочтительный день</div>
@@ -254,7 +259,7 @@ function renderBookingStep() {
   } else if (bookingState.step === 4) {
     body.innerHTML = `
       <span class="eyebrow">Шаг 4 из 4 · Контакты пациента</span>
-      <div style="background:var(--bg-paper);border:1px solid var(--line-hair);padding:12px 14px;margin-bottom:18px;font-size:13px;">
+      <div style="background:var(--bg-paper);border:1px solid var(--line-light);padding:12px 14px;margin-bottom:18px;font-size:13px;">
         <strong>${bookingState.service}</strong><br>
         Визит: ${bookingState.date}, ${bookingState.time} · ${bookingState.price}
       </div>
@@ -268,7 +273,7 @@ function renderBookingStep() {
       </div>
       <label class="consent-box">
         <input type="checkbox" id="patientConsent" ${bookingState.consent ? 'checked' : ''} />
-        <span>Я соглашаюсь на обработку персональных данных в соответствии с требованиями Федерального закона № 152-ФЗ и политикой клиники «Bella Medica».</span>
+        <span>Я соглашаюсь на обработку персональных данных в соответствии с <a href="#" onclick="openPolicyDrawer(event)" style="color:var(--ink-dark);text-decoration:underline;">Политикой конфиденциальности (152-ФЗ)</a> клиники «Bella Medica».</span>
       </label>
       <div class="drawer-actions">
         <button type="button" class="btn-ghost" onclick="setBookingStep(3)">Назад</button>
@@ -277,15 +282,15 @@ function renderBookingStep() {
     `;
   } else if (bookingState.step === 5) {
     body.innerHTML = `
-      <div style="background:var(--bg-paper);border:1px solid var(--line-hair);padding:24px 20px;">
-        <span class="eyebrow" style="color:var(--accent-olive);">Заявка зарегистрирована</span>
-        <h4 style="font-family:var(--font-serif);font-size:23px;font-weight:500;margin-bottom:10px;">
+      <div style="background:var(--bg-paper);border:1px solid var(--line-light);padding:24px 20px;">
+        <span class="eyebrow">Заявка зарегистрирована</span>
+        <h4 style="font-family:var(--font-serif);font-size:24px;font-weight:500;margin-bottom:10px;">
           Благодарим, ${bookingState.name}
         </h4>
-        <p style="font-size:14px;color:var(--ink-secondary);margin-bottom:18px;">
+        <p style="font-size:14px;color:var(--ink-dark-muted);margin-bottom:18px;">
           Администратор клиники Bella Medica получил запрос на <strong>${bookingState.service}</strong> (${bookingState.date}, ${bookingState.time}) и свяжется с вами для подтверждения окна в DIKIDI.
         </p>
-        <button type="button" class="btn-editorial" style="width:100%;" onclick="forceCloseDrawers()">Вернуться на сайт</button>
+        <button type="button" class="btn-editorial" style="width:100%;border-color:var(--ink-dark);color:var(--ink-dark);" onclick="forceCloseDrawers()">Вернуться на сайт</button>
       </div>
     `;
   }
@@ -319,7 +324,7 @@ function chooseBookingTime(time) {
   renderBookingStep();
 }
 
-function confirmBooking() {
+async function confirmBooking() {
   const name = document.getElementById('patientName').value.trim();
   const phone = document.getElementById('patientPhone').value.trim();
   const consent = document.getElementById('patientConsent').checked;
@@ -332,13 +337,43 @@ function confirmBooking() {
     showToastBanner('Требуется согласие по 152-ФЗ');
     return;
   }
+
   bookingState.name = name;
   bookingState.phone = phone;
+
+  // Отправка заявки в Telegram-чат клиники (если включено в TELEGRAM_CONFIG)
+  if (TELEGRAM_CONFIG.enabled) {
+    const msg = [
+      '✨ <b>Новая заявка с сайта Bella Medica</b>',
+      `👤 <b>Пациент:</b> ${name}`,
+      `📞 <b>Телефон:</b> ${phone}`,
+      `💉 <b>Процедура:</b> ${bookingState.service} (${bookingState.price})`,
+      `🗓 <b>Желаемое время:</b> ${bookingState.date}, ${bookingState.time}`,
+      '',
+      '🔗 <a href="https://dikidi.ru/ru/profile/bellamedica_981822">Открыть расписание в DIKIDI</a>'
+    ].join('\n');
+
+    try {
+      await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CONFIG.chatId,
+          text: msg,
+          parse_mode: 'HTML',
+          disable_web_page_preview: true
+        })
+      });
+    } catch (e) {
+      console.error('Ошибка отправки в Telegram:', e);
+    }
+  }
+
   bookingState.step = 5;
   renderBookingStep();
 }
 
-// 4. Live SKOV Bot Offer Update
+// 4. Демо-пульт SKOV на встрече
 function applyLiveOffer() {
   const tagVal = document.getElementById('demoTagInput').value.trim() || 'Акция';
   const textVal = document.getElementById('demoTextInput').value.trim();
@@ -362,7 +397,7 @@ function showToastBanner(msg) {
   setTimeout(() => toast.classList.remove('visible'), 2600);
 }
 
-// Dynamic Load from data.json (with fallback to js/data.js for local file:// preview)
+// 5. Динамическая загрузка data.json + плавное проявление блоков
 async function initSite() {
   try {
     const res = await fetch('data.json?v=' + Date.now());
