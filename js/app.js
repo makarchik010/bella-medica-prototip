@@ -165,11 +165,6 @@ function openBookingDrawer(serviceName, servicePrice) {
   renderBookingStep();
 }
 
-function openAdminDrawer() {
-  forceCloseDrawers();
-  document.getElementById('adminOverlay').classList.add('open');
-}
-
 function openPolicyDrawer(e) {
   if (e) e.preventDefault();
   document.getElementById('policyOverlay').classList.add('open');
@@ -177,7 +172,6 @@ function openPolicyDrawer(e) {
 
 function forceCloseDrawers() {
   document.getElementById('bookingOverlay').classList.remove('open');
-  document.getElementById('adminOverlay').classList.remove('open');
   const policy = document.getElementById('policyOverlay');
   if (policy) policy.classList.remove('open');
 }
@@ -371,36 +365,43 @@ async function confirmBooking() {
   renderBookingStep();
 }
 
-// 4. Синхронизация оффера (верхняя полоска + карточка акции)
+// 4. Синхронизация оффера, отзывов и карты без рекламы
 function syncOfferDOM(tag, text) {
   const tTag = document.getElementById('tickerTag');
   const tText = document.getElementById('tickerText');
   const fTag = document.getElementById('featuredOfferTag');
   const fTitle = document.getElementById('featuredOfferTitle');
-  const dTag = document.getElementById('demoTagInput');
-  const dText = document.getElementById('demoTextInput');
 
   if (tTag) tTag.textContent = tag;
   if (tText) tText.textContent = text;
   if (fTag) fTag.textContent = tag;
   if (fTitle) fTitle.textContent = text;
-  if (dTag) dTag.value = tag;
-  if (dText) dText.value = text;
 }
 
-function applyLiveOffer() {
-  const tagVal = document.getElementById('demoTagInput').value.trim() || 'Акция';
-  const textVal = document.getElementById('demoTextInput').value.trim();
-  if (!textVal) return;
+function renderReviews(list) {
+  const grid = document.getElementById('reviewsGrid');
+  if (!grid || !Array.isArray(list) || !list.length) return;
+  grid.innerHTML = list.map(r => `
+    <article class="review-card">
+      <div class="review-top">
+        <span class="review-proc">${r.procedure || 'Процедура клиники'}</span>
+        <span class="review-stars">★★★★★</span>
+      </div>
+      <p class="review-text">«${r.text}»</p>
+      <div class="review-author"><strong>${r.author}</strong> · ${r.role || 'Пациент клиники'}</div>
+    </article>
+  `).join('');
+}
 
-  syncOfferDOM(tagVal, textVal);
-  forceCloseDrawers();
-
-  const bar = document.getElementById('tickerBar');
-  bar.classList.add('updated');
-  setTimeout(() => bar.classList.remove('updated'), 900);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  showToastBanner('Предложение обновлено через бота SKOV');
+function initClinicMap() {
+  const mapEl = document.getElementById('clinicMap');
+  if (!mapEl || typeof L === 'undefined') return;
+  const coords = [56.8654, 53.2088];
+  const map = L.map('clinicMap', { scrollWheelZoom: false }).setView(coords, 16);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+  L.marker(coords).addTo(map).bindPopup('<b>Bella Medica</b><br>ул. Пушкинская, 286<br>Вход со стороны 10 лет Октября').openPopup();
 }
 
 function showToastBanner(msg) {
@@ -410,8 +411,10 @@ function showToastBanner(msg) {
   setTimeout(() => toast.classList.remove('visible'), 2600);
 }
 
-// 5. Инициализация, подгрузка из Google Apps Script и scroll-анимации
+// 5. Инициализация и scroll-анимации
 async function initSite() {
+  renderReviews(DEFAULT_REVIEWS);
+
   if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.startsWith('https://')) {
     try {
       const res = await fetch(GAS_WEBAPP_URL);
@@ -420,14 +423,18 @@ async function initSite() {
         if (remoteData.offer && remoteData.offer.text) {
           syncOfferDOM(remoteData.offer.tag, remoteData.offer.text);
         }
+        if (remoteData.reviews && remoteData.reviews.length) {
+          renderReviews(remoteData.reviews);
+        }
       }
     } catch (err) {
-      console.log('Используется локальный оффер');
+      console.log('Используются локальные данные');
     }
   }
 
   renderConcierge();
   renderPriceLedger();
+  initClinicMap();
   initScrollReveal();
 }
 
