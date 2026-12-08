@@ -33,7 +33,7 @@
   <div class="ticker-bar" id="tickerBar">
     <div class="container ticker-inner">
       <div class="ticker-left">
-        <span class="ticker-tag" id="tickerTag">Специальный протокол</span>
+        <span class="ticker-tag" id="tickerTag">Декабрьский протокол</span>
         <span class="ticker-text" id="tickerText">Первичная аппаратная диагностика кожи + сеанс фотоомоложения Innovation Pro со скидкой 15%</span>
       </div>
       <button type="button" class="ticker-action" onclick="openBookingDrawer('Лазерное фотоомоложение Innovation Pro', 'от 2 000 ₽')">
@@ -52,8 +52,10 @@
 
       <nav class="desktop-nav" aria-label="Основная навигация">
         <a href="#concierge">Подбор методики</a>
-        <a href="#protocols">Прайс-лист</a>
-        <a href="#standards">Стандарты</a>
+        <a href="#protocols">Прайс и курсы</a>
+        <a href="#offers">Акции</a>
+        <a href="#specialists">Врачи</a>
+        <a href="#reviews">Отзывы</a>
         <a href="#contacts">Контакты</a>
       </nav>
 
@@ -131,7 +133,7 @@
     </div>
   </section>
 
-  <!-- Interactive Diagnostic Concierge (Problem -> Clinical Protocol) -->
+  <!-- 01. Interactive Diagnostic Concierge -->
   <section id="concierge" class="section-bordered">
     <div class="container">
       <div class="section-header-split">
@@ -151,12 +153,12 @@
     </div>
   </section>
 
-  <!-- Clinical Ledger / Full Service Menu -->
+  <!-- 02. Clinical Ledger / Full Service Menu & Courses -->
   <section id="protocols" class="section-bordered">
     <div class="container">
       <div class="section-header-split">
         <div>
-          <span class="eyebrow">02 / Реестр процедур и стоимость</span>
+          <span class="eyebrow">02 / Реестр процедур и абонементы</span>
           <h2 class="section-heading">Направления и актуальный прайс</h2>
         </div>
         <div class="filter-bar" id="categoryFilters">
@@ -171,12 +173,166 @@
     </div>
   </section>
 
-  <!-- Clinical Provenance & Gallery Strip -->
+  <!-- 03. Editorial Offers & Seasonal Protocols -->
+  <section id="offers" class="section-bordered section-offers">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <span class="eyebrow">03 / Специальные условия</span>
+          <h2 class="section-heading">Акции и протоколы месяца</h2>
+        </div>
+        <p class="section-note">
+          Комплексные программы с максимальным клиническим эффектом. Условия фиксируются в момент записи.
+        </p>
+      </div>
+
+      <div class="offers-grid">
+        <article class="offer-card offer-card--featured">
+          <div class="offer-card-top">
+            <span class="offer-pill" id="featuredOfferTag">Декабрьский протокол</span>
+            <span class="offer-expiry">Актуально сейчас</span>
+          </div>
+          <h3 class="offer-card-title" id="featuredOfferTitle">
+            Первичная аппаратная диагностика кожи + сеанс фотоомоложения Innovation Pro со скидкой 15%
+          </h3>
+          <p class="offer-card-desc">
+            Глубокая диагностика состояния дермы, сосудистой сетки и пигментации перед процедурой. Протокол подбирает главный врач клиники.
+          </p>
+          <div class="offer-card-bottom">
+            <div class="offer-price-wrap">
+              <span class="offer-price-main">Выгода 15%</span>
+              <span class="offer-price-sub">при записи с сайта</span>
+            </div>
+            <button type="button" class="btn-solid" onclick="openBookingDrawer('Акция месяца (фотоомоложение + диагностика)', 'Скидка 15%')">
+              Зафиксировать акцию
+            </button>
+          </div>
+        </article>
+
+        <article class="offer-card">
+          <div class="offer-card-top">
+            <span class="offer-pill">Комбо-уход</span>
+            <span class="offer-expiry">Хит сезона</span>
+          </div>
+          <h3 class="offer-card-title">
+            Биоревитализация SkinHale + светотерапия REVIXAN в подарок
+          </h3>
+          <p class="offer-card-desc">
+            Увлажнение и сияние кожи без проколов в сочетании с купольной LED-терапией для мгновенного снятия стресса кожи.
+          </p>
+          <div class="offer-card-bottom">
+            <div class="offer-price-wrap">
+              <span class="offer-price-main">от 4 200 ₽</span>
+              <span class="offer-price-sub">вместо 7 400 ₽</span>
+            </div>
+            <button type="button" class="btn-editorial offer-btn-dark" onclick="openBookingDrawer('Комбо: SkinHale + REVIXAN в подарок', 'от 4 200 ₽')">
+              Выбрать время
+            </button>
+          </div>
+        </article>
+
+        <article class="offer-card">
+          <div class="offer-card-top">
+            <span class="offer-pill">Абонемент</span>
+            <span class="offer-expiry">Курс 5 сеансов</span>
+          </div>
+          <h3 class="offer-card-title">
+            Скульптура тела на аппарате Icoone Laser — 5 процедур по спеццене
+          </h3>
+          <p class="offer-card-desc">
+            Полный лимфодренажный и моделирующий цикл на оригинальной итальянской платформе. Индивидуальный костюм включён при покупке курса.
+          </p>
+          <div class="offer-card-bottom">
+            <div class="offer-price-wrap">
+              <span class="offer-price-main">19 500 ₽</span>
+              <span class="offer-price-sub">экономия 3 000 ₽</span>
+            </div>
+            <button type="button" class="btn-editorial offer-btn-dark" onclick="openBookingDrawer('Абонемент Icoone Laser (5 сеансов)', '19 500 ₽')">
+              Оформить курс
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Specialists & Credentials Block -->
+  <section id="specialists" class="section-bordered">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <span class="eyebrow">04 / Команда клиники</span>
+          <h2 class="section-heading">Врачи и квалификация</h2>
+        </div>
+        <p class="section-note">
+          Приём ведут специалисты с медицинским образованием и регулярной аттестацией у официальных дистрибьюторов препаратов.
+        </p>
+      </div>
+
+      <div class="specialists-grid">
+        <article class="specialist-card">
+          <div class="specialist-photo">
+            <img
+              src="images/doctor-smolina.jpg"
+              alt="Смолина Наталья Владимировна"
+              onerror="handleImgFallback(this, 'Смолина Н.В. · Главный врач')"
+            />
+          </div>
+          <div class="specialist-body">
+            <span class="eyebrow">Главный врач и основатель</span>
+            <h3 class="specialist-name">Смолина Наталья Владимировна</h3>
+            <p class="specialist-roles">Врач-косметолог · Дерматолог · Трихолог · Врач-гинеколог</p>
+            <p class="specialist-bio">
+              Более 10 лет клинической практики в инъекционной и аппаратной эстетике. Сертифицированный специалист по нитевому лифтингу APTOS, векторному лифтингу Radiesse и сложным протоколам омоложения.
+            </p>
+            <div class="credentials-strip">
+              <span class="cred-chip">Высшее мед. образование</span>
+              <span class="cred-chip">Сертификат APTOS</span>
+              <span class="cred-chip">Эксперт Merz Aesthetics</span>
+              <span class="cred-chip">Трихология и дерматология</span>
+            </div>
+            <button type="button" class="btn-solid" style="width:100%;" onclick="openBookingDrawer('Консультация главврача Смолиной Н.В.', 'по прайсу')">
+              Записаться к Наталье Владимировне
+            </button>
+          </div>
+        </article>
+
+        <article class="specialist-card">
+          <div class="specialist-photo">
+            <img
+              src="images/icoone-body.jpg"
+              alt="Специалист клиники Ирина"
+              onerror="handleImgFallback(this, 'Ирина · Специалист аппаратной эстетики')"
+            />
+          </div>
+          <div class="specialist-body">
+            <span class="eyebrow">Специалист клиники</span>
+            <h3 class="specialist-name">Ирина</h3>
+            <p class="specialist-roles">Косметолог-эстетист · Специалист аппаратных методик</p>
+            <p class="specialist-bio">
+              Проводит аппаратную коррекцию фигуры на платформе Icoone Laser, безынъекционную биоревитализацию SkinHale, программы лечения акне и восстановительную фотодинамическую терапию REVIXAN.
+            </p>
+            <div class="credentials-strip">
+              <span class="cred-chip">Платформа Icoone Laser</span>
+              <span class="cred-chip">Протоколы SkinHale</span>
+              <span class="cred-chip">LED-терапия REVIXAN</span>
+              <span class="cred-chip">Эстетика и уход</span>
+            </div>
+            <button type="button" class="btn-editorial offer-btn-dark" style="width:100%;" onclick="openBookingDrawer('Запись к специалисту Ирине', 'по прайсу')">
+              Записаться к специалисту
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Clinical Provenance & Gallery Strip -->
   <section id="standards" class="section-bordered">
     <div class="container">
       <div class="section-header-split">
         <div>
-          <span class="eyebrow">03 / Безопасность и оснащение</span>
+          <span class="eyebrow">05 / Безопасность и оснащение</span>
           <h2 class="section-heading">Медицинский стандарт Bella Medica</h2>
         </div>
         <p class="section-note">
@@ -229,6 +385,110 @@
             <p>Сочетаем инъекционные методики с фотодинамической терапией REVIXAN для быстрого заживления и ровного тона.</p>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. Patient Reviews & Ratings -->
+  <section id="reviews" class="section-bordered">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <span class="eyebrow">06 / Репутация клиники</span>
+          <h2 class="section-heading">Отзывы пациентов</h2>
+        </div>
+        <div class="rating-summary">
+          <span class="rating-score">5.0</span>
+          <div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="rating-meta">Яндекс.Карты · 2ГИС · DIKIDI</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-top">
+            <span class="review-proc">Контурная пластика · Belotero Lips</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">
+            «Очень боялась неестественного объёма, но Наталья Владимировна сделала всё ювелирно. Перед процедурой показала запечатанную коробку препарата и срок годности. Губы выглядят максимально естественно и увлажнённо».
+          </p>
+          <div class="review-author">
+            <strong>Елена К.</strong> · Пациент клиники
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="review-proc">Аппаратный курс · Icoone Laser</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">
+            «Прошла курс из 5 процедур у Ирины. Никаких синяков, очень комфортно, при этом объёмы и отёчность ушли уже после второго сеанса. Удобно, что можно спокойно записаться на вечер после работы».
+          </p>
+          <div class="review-author">
+            <strong>Мария С.</strong> · Пациент клиники
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="review-proc">Лифтинг · Exilis BTL + REVIXAN</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">
+            «Хожу в Bella Medica уже третий год. Нравится врачебный подход — никогда не навязывают лишнего, всё по показаниям. После РФ-лифтинга овал реально подтянулся, а купол REVIXAN отлично снимает покраснения».
+          </p>
+          <div class="review-author">
+            <strong>Ольга Д.</strong> · Постоянный пациент
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Map & How to Find Us -->
+  <section class="section-map">
+    <div class="container">
+      <div class="map-layout">
+        <div class="map-info">
+          <span class="eyebrow">Как нас найти</span>
+          <h2 class="section-heading" style="margin-bottom:14px;">Удобный заезд и парковка</h2>
+          <p class="map-note">
+            Клиника расположена в доме по адресу <strong>ул. Пушкинская, 286</strong>. Чтобы не искать вход во дворе, ориентируйтесь на <strong>отдельный вход со стороны ул. 10 лет Октября</strong>.
+          </p>
+          <div class="map-directions">
+            <div class="dir-row">
+              <span class="dir-label">На автомобиле</span>
+              <span class="dir-val">Бесплатная парковка вдоль ул. 10 лет Октября прямо у входа</span>
+            </div>
+            <div class="dir-row">
+              <span class="dir-label">Общественный транспорт</span>
+              <span class="dir-val">Остановка «Ул. 10 лет Октября» — 3 минуты пешком</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;">
+            <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пушкинская, 286" target="_blank" rel="noopener" class="btn-solid">
+              Построить маршрут в Яндексе
+            </a>
+            <a href="https://2gis.ru/izhevsk/search/Пушкинская%20286" target="_blank" rel="noopener" class="btn-ghost">
+              Открыть в 2ГИС
+            </a>
+          </div>
+        </div>
+
+        <div class="map-frame-wrap">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?text=Ижевск%2C%20улица%20Пушкинская%2C%20286&z=16"
+            width="100%"
+            height="100%"
+            frameborder="0"
+            loading="lazy"
+            title="Карта проезда в клинику Bella Medica, Ижевск"
+          ></iframe>
+        </div>
       </div>
     </div>
   </section>
@@ -325,7 +585,7 @@
         </button>
 
         <div class="admin-note">
-          В продакшн-версии это работает через защищённый Telegram-бот на Python (aiogram 3): нажали кнопку в боте — сайт обновился за 1 секунду.
+          В продакшн-версии это работает через защищённый Telegram-бот и Google Apps Script: нажали кнопку в боте — сайт обновился за 1 секунду.
         </div>
       </div>
     </aside>
