@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Панель управления — Bella Medica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#F5F2EC; --card:#FFFFFF; --dark:#141210; --muted:#6B665F; --gold:#B89668; --line:#E5E0D8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Golos Text', sans-serif; background:var(--bg); color:var(--dark); padding:28px 16px; }
+    .wrap { max-width:860px; margin:0 auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+    .top h1 { font-size:22px; font-weight:600; }
+    .top p { font-size:13px; color:var(--muted); margin-top:2px; }
+    .btn-out { background:none; border:none; color:#C0392B; font-size:13px; font-weight:500; cursor:pointer; }
+    .tabs { display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .tab { background:var(--card); border:1px solid var(--line); padding:10px 18px; border-radius:10px; font-size:14px; font-weight:500; cursor:pointer; color:var(--dark); }
+    .tab.active { background:var(--dark); color:#fff; border-color:var(--dark); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin-bottom:20px; }
+    .card h2 { font-size:18px; margin-bottom:16px; }
+    label { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:6px; }
+    input, textarea { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-family:inherit; font-size:14px; margin-bottom:16px; outline:none; }
+    input:focus, textarea:focus { border-color:var(--dark); }
+    .btn-primary { background:var(--gold); color:#fff; border:none; padding:12px 22px; border-radius:10px; font-size:14px; font-weight:500; cursor:pointer; }
+    .btn-primary:hover { opacity:0.92; }
+    .item { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; padding:14px; border:1px solid var(--line); border-radius:12px; margin-bottom:10px; background:#FAF8F4; }
+    .btn-del { background:#FDECEC; color:#C0392B; border:none; padding:7px 12px; border-radius:8px; font-size:12px; font-weight:500; cursor:pointer; white-space:nowrap; }
+    .login-box { max-width:380px; margin:80px auto; background:var(--card); padding:28px; border-radius:16px; border:1px solid var(--line); text-align:center; }
+    .hidden { display:none !important; }
+    .toast { position:fixed; bottom:20px; right:20px; background:var(--dark); color:#fff; padding:12px 18px; border-radius:10px; font-size:13px; opacity:0; transition:0.3s; pointer-events:none; }
+    .toast.show { opacity:1; }
+  </style>
+</head>
+<body>
+
+  <div id="loginView" class="login-box">
+    <h2 style="margin-bottom:6px;">Bella Medica Admin</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">Введите пароль для управления сайтом</p>
+    <input type="password" id="passInput" placeholder="Пароль" onkeydown="if(event.key==='Enter') login()" />
+    <button class="btn-primary" style="width:100%;" onclick="login()">Войти в панель</button>
+  </div>
+
+  <div id="adminView" class="wrap hidden">
+    <div class="top">
+      <div>
+        <h1>Панель управления Bella Medica</h1>
+        <p>Все изменения сразу появляются на сайте</p>
+      </div>
+      <button class="btn-out" onclick="logout()">Выйти</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('offer', this)">Акция на главной</button>
+      <button class="tab" onclick="switchTab('reviews', this)">Отзывы пациентов</button>
+      <button class="tab" onclick="switchTab('leads', this)">Заявки с сайта</button>
+    </div>
+
+    <!-- Вкладка 1: Акция -->
+    <div id="tab-offer" class="card">
+      <h2>Текущая акция (верхняя строка + главная карточка)</h2>
+      <label>Короткий тег (плашка)</label>
+      <input type="text" id="offerTag" placeholder="Например: Декабрьский протокол" />
+      <label>Текст предложения</label>
+      <textarea id="offerText" rows="3" placeholder="Полный текст акции..."></textarea>
+      <button class="btn-primary" onclick="saveOffer()">Сохранить на сайт</button>
+    </div>
+
+    <!-- Вкладка 2: Отзывы -->
+    <div id="tab-reviews" class="hidden">
+      <div class="card">
+        <h2>Добавить новый отзыв</h2>
+        <label>Процедура / направление</label>
+        <input type="text" id="revProc" placeholder="Например: Контурная пластика · Belotero Lips" />
+        <label>Имя пациента</label>
+        <input type="text" id="revAuthor" placeholder="Например: Анна М." />
+        <label>Текст отзыва</label>
+        <textarea id="revText" rows="3" placeholder="Впечатления пациента..."></textarea>
+        <button class="btn-primary" onclick="addReview()">Опубликовать отзыв</button>
+      </div>
+      <div class="card">
+        <h2>Опубликованные отзывы</h2>
+        <div id="reviewsList">Загрузка...</div>
+      </div>
+    </div>
+
+    <!-- Вкладка 3: Заявки -->
+    <div id="tab-leads" class="card hidden">
+      <h2>Последние заявки с сайта</h2>
+      <div id="leadsList">Загрузка...</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Сохранено!</div>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxFZZ8S3ZOYza5cDpFcK2BACAA8lQyKjhSmqE_1RFMzTf2BoFHM125uXM2thIx8tl7G5w/exec';
+    let currentPass = localStorage.getItem('bm_admin_pass') || '';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    async function login() {
+      const val = document.getElementById('passInput').value.trim();
+      if (!val) return;
+      currentPass = val;
+      const ok = await loadData();
+      if (ok) {
+        localStorage.setItem('bm_admin_pass', currentPass);
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+      } else {
+        showToast('Неверный пароль');
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('bm_admin_pass');
+      location.reload();
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['offer', 'reviews', 'leads'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`${GAS_URL}?pass=${encodeURIComponent(currentPass)}`);
+        const data = await res.json();
+        if (!data.leads) return false;
+
+        document.getElementById('offerTag').value = data.offer.tag || '';
+        document.getElementById('offerText').value = data.offer.text || '';
+
+        const revEl = document.getElementById('reviewsList');
+        revEl.innerHTML = (data.reviews || []).map(r => `
+          <div class="item">
+            <div>
+              <div style="font-size:11px;color:var(--gold);font-weight:600;text-transform:uppercase;">${r.procedure}</div>
+              <div style="font-size:13.5px;margin:4px 0;">«${r.text}»</div>
+              <div style="font-size:12px;color:var(--muted);"><strong>${r.author}</strong></div>
+            </div>
+            <button class="btn-del" onclick="deleteReview('${r.id}')">Удалить</button>
+          </div>
+        `).join('') || '<p style="color:var(--muted);font-size:13px;">Отзывов пока нет</p>';
+
+        const leadsEl = document.getElementById('leadsList');
+        leadsEl.innerHTML = (data.leads || []).map(l => `
+          <div class="item">
+            <div>
+              <div style="font-size:14px;font-weight:600;">${l.name} · <a href="tel:${l.phone}" style="color:var(--dark);">${l.phone}</a></div>
+              <div style="font-size:13px;color:var(--muted);margin-top:3px;">${l.service} (${l.price}) · Визит: ${l.visit}</div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);white-space:nowrap;">${l.date}</div>
+          </div>
+        `).join('') || '<p style="color:var(--muted);font-size:13px;">Заявок пока нет</p>';
+
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function saveOffer() {
+      await fetch(GAS_URL, {
+        method: 'POST', mode: 'no-cors',
+        body: JSON.stringify({
+          source: 'admin_update_offer', pass: currentPass,
+          tag: document.getElementById('offerTag').value.trim(),
+          text: document.getElementById('offerText').value.trim()
+        })
+      });
+      showToast('Акция обновлена на сайте!');
+    }
+
+    async function addReview() {
+      const procedure = document.getElementById('revProc').value.trim();
+      const author = document.getElementById('revAuthor').value.trim();
+      const text = document.getElementById('revText').value.trim();
+      if (!author || !text) return showToast('Заполните имя и текст');
+
+      await fetch(GAS_URL, {
+        method: 'POST', mode: 'no-cors',
+        body: JSON.stringify({ source: 'admin_add_review', pass: currentPass, procedure, author, text })
+      });
+      document.getElementById('revProc').value = '';
+      document.getElementById('revAuthor').value = '';
+      document.getElementById('revText').value = '';
+      showToast('Отзыв добавлен!');
+      setTimeout(loadData, 1000);
+    }
+
+    async function deleteReview(id) {
+      await fetch(GAS_URL, {
+        method: 'POST', mode: 'no-cors',
+        body: JSON.stringify({ source: 'admin_delete_review', pass: currentPass, id })
+      });
+      showToast('Отзыв удалён');
+      setTimeout(loadData, 1000);
+    }
+
+    if (currentPass) {
+      loadData().then(ok => {
+        if (ok) {
+          document.getElementById('loginView').classList.add('hidden');
+          document.getElementById('adminView').classList.remove('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
