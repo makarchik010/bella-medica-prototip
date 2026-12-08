@@ -6,6 +6,26 @@ function handleImgFallback(imgEl, label) {
   wrapper.innerHTML = `<div class="img-fallback-card"><span>${label}</span></div>`;
 }
 
+// Динамическая генерация 4 ближайших дат от сегодняшнего дня
+function getUpcomingDates() {
+  const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+  const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  const result = [];
+  const now = new Date();
+
+  for (let i = 0; i < 4; i++) {
+    const d = new Date(now);
+    d.setDate(now.getDate() + i);
+    const label = i === 0
+      ? 'Сегодня'
+      : i === 1
+        ? 'Завтра'
+        : `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+    result.push(label);
+  }
+  return result;
+}
+
 // 1. Клинический навигатор по задачам
 let activeConcernId = CLINICAL_CONCERNS[0].id;
 
@@ -153,6 +173,11 @@ const bookingState = {
 };
 
 function openBookingDrawer(serviceName, servicePrice) {
+  const dates = getUpcomingDates();
+  if (!dates.includes(bookingState.date)) {
+    bookingState.date = dates[1];
+  }
+
   if (serviceName) {
     bookingState.service = serviceName;
     bookingState.price = servicePrice || 'по прайсу';
@@ -165,6 +190,11 @@ function openBookingDrawer(serviceName, servicePrice) {
   renderBookingStep();
 }
 
+function openLicenseDrawer() {
+  forceCloseDrawers();
+  document.getElementById('licenseOverlay').classList.add('open');
+}
+
 function openPolicyDrawer(e) {
   if (e) e.preventDefault();
   document.getElementById('policyOverlay').classList.add('open');
@@ -172,6 +202,8 @@ function openPolicyDrawer(e) {
 
 function forceCloseDrawers() {
   document.getElementById('bookingOverlay').classList.remove('open');
+  const license = document.getElementById('licenseOverlay');
+  if (license) license.classList.remove('open');
   const policy = document.getElementById('policyOverlay');
   if (policy) policy.classList.remove('open');
 }
@@ -231,7 +263,7 @@ function renderBookingStep() {
       </div>
     `;
   } else if (bookingState.step === 3) {
-    const dates = ['Сегодня', 'Завтра', 'Чт, 10 дек', 'Пт, 11 дек'];
+    const dates = getUpcomingDates();
     const times = ['10:00', '12:00', '14:00', '16:00', '17:30', '19:00'];
     body.innerHTML = `
       <span class="eyebrow">Шаг 3 из 4 · Дата и время</span>
@@ -244,12 +276,15 @@ function renderBookingStep() {
           <button type="button" class="slot-box ${bookingState.date === d ? 'selected' : ''}" onclick="chooseBookingDate('${d}')">${d}</button>
         `).join('')}
       </div>
-      <div class="field-label">Доступные окна в расписании</div>
+      <div class="field-label">Удобное время визита</div>
       <div class="grid-slots">
         ${times.map(t => `
           <button type="button" class="slot-box ${bookingState.time === t ? 'selected' : ''}" onclick="chooseBookingTime('${t}')">${t}</button>
         `).join('')}
       </div>
+      <p style="font-size:12px;color:var(--ink-dark-muted);margin-bottom:18px;">
+        Точное окно подтвердит администратор по расписанию DIKIDI после получения заявки.
+      </p>
       <div class="drawer-actions">
         <button type="button" class="btn-ghost" onclick="setBookingStep(2)">Назад</button>
         <button type="button" class="btn-solid" style="flex:1;" onclick="setBookingStep(4)">Далее</button>
@@ -365,7 +400,7 @@ async function confirmBooking() {
   renderBookingStep();
 }
 
-// 4. Синхронизация оффера, отзывов и карты без рекламы
+// 4. Синхронизация оффера и отзывов
 function syncOfferDOM(tag, text) {
   const tTag = document.getElementById('tickerTag');
   const tText = document.getElementById('tickerText');
@@ -423,7 +458,6 @@ async function initSite() {
 
   renderConcierge();
   renderPriceLedger();
-
   initScrollReveal();
 }
 
