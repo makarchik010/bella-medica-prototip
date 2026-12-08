@@ -353,6 +353,46 @@ function showToastBanner(msg) {
   setTimeout(() => toast.classList.remove('visible'), 2600);
 }
 
-// Initialize
-renderConcierge();
-renderPriceLedger();
+// Dynamic Load from data.json (with fallback to js/data.js for local file:// preview)
+async function initSite() {
+  try {
+    const res = await fetch('data.json?v=' + Date.now());
+    if (res.ok) {
+      const remoteData = await res.json();
+      if (remoteData.offer) {
+        document.getElementById('tickerTag').textContent = remoteData.offer.tag;
+        document.getElementById('tickerText').textContent = remoteData.offer.text;
+        document.getElementById('demoTagInput').value = remoteData.offer.tag;
+        document.getElementById('demoTextInput').value = remoteData.offer.text;
+      }
+      if (Array.isArray(remoteData.services) && remoteData.services.length) {
+        CLINICAL_SERVICES.length = 0;
+        CLINICAL_SERVICES.push(...remoteData.services);
+      }
+    }
+  } catch (err) {
+    console.log('Локальный режим без сервера: используются данные из js/data.js');
+  }
+
+  renderConcierge();
+  renderPriceLedger();
+  initScrollReveal();
+}
+
+function initScrollReveal() {
+  const targets = document.querySelectorAll('.section-bordered, .triptych-item, .editorial-frame');
+  targets.forEach(el => el.classList.add('reveal-on-scroll'));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  targets.forEach(el => observer.observe(el));
+}
+
+initSite();
