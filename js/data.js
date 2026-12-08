@@ -35,7 +35,7 @@ const CLINICAL_CONCERNS = [
     duration: '45 минут',
     recovery: '2–3 дня лёгкий отёк',
     price: '14 000 ₽',
-    image: 'belotero-lips.jpg',
+    image: 'skinhale-neck.jpg',
     fallbackLabel: 'Контурная пластика Belotero Lips'
   },
   {
