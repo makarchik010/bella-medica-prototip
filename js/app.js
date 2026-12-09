@@ -1,12 +1,16 @@
 const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxFZZ8S3ZOYza5cDpFcK2BACAA8lQyKjhSmqE_1RFMzTf2BoFHM125uXM2thIx8tl7G5w/exec';
 
+let servicesList = [...DEFAULT_SERVICES];
+let doctorsList = [...DEFAULT_DOCTORS];
+let standardsList = [...DEFAULT_STANDARDS];
+
 function handleImgFallback(imgEl, label) {
   const wrapper = imgEl.parentElement;
   if (!wrapper) return;
   wrapper.innerHTML = `<div class="img-fallback-card"><span>${label}</span></div>`;
 }
 
-// Динамическая генерация 4 ближайших дат от сегодняшнего дня
+// Динамические даты от сегодняшнего дня
 function getUpcomingDates() {
   const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
   const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
@@ -24,6 +28,43 @@ function getUpcomingDates() {
     result.push(label);
   }
   return result;
+}
+
+// Маска телефона +7 (XXX) XXX-XX-XX (блокирует ввод букв)
+function formatPhoneMask(rawValue) {
+  let digits = rawValue.replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits[0] === '8') digits = '7' + digits.slice(1);
+  if (digits[0] !== '7') digits = '7' + digits;
+  digits = digits.slice(0, 11);
+
+  let formatted = '+7';
+  if (digits.length > 1) formatted += ' (' + digits.slice(1, 4);
+  if (digits.length >= 4) formatted += ')';
+  if (digits.length > 4) formatted += ' ' + digits.slice(4, 7);
+  if (digits.length > 7) formatted += '-' + digits.slice(7, 9);
+  if (digits.length > 9) formatted += '-' + digits.slice(9, 11);
+  return formatted;
+}
+
+function attachInputValidators() {
+  const nameInput = document.getElementById('patientName');
+  const phoneInput = document.getElementById('patientPhone');
+
+  if (nameInput) {
+    nameInput.addEventListener('input', () => {
+      nameInput.value = nameInput.value.replace(/[^a-zA-Zа-яА-ЯёЁ\s-]/g, '');
+    });
+  }
+
+  if (phoneInput) {
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = formatPhoneMask(phoneInput.value);
+    });
+    phoneInput.addEventListener('focus', () => {
+      if (!phoneInput.value) phoneInput.value = '+7 (';
+    });
+  }
 }
 
 // 1. Клинический навигатор по задачам
@@ -87,15 +128,15 @@ function selectConcern(id) {
   renderConcierge();
 }
 
-// 2. Реестр процедур, прайс и абонементы
+// 2. Упрощённый реестр услуг и прайс
 let activeFilter = 'all';
-let openServiceId = CLINICAL_SERVICES[0].id;
+let openServiceId = DEFAULT_SERVICES[0].id;
 
 function renderPriceLedger() {
   const ledgerEl = document.getElementById('priceLedger');
   const items = activeFilter === 'all'
-    ? CLINICAL_SERVICES
-    : CLINICAL_SERVICES.filter(s => s.category === activeFilter);
+    ? servicesList
+    : servicesList.filter(s => s.category === activeFilter);
 
   ledgerEl.innerHTML = items.map(srv => {
     const isOpen = srv.id === openServiceId;
@@ -114,29 +155,19 @@ function renderPriceLedger() {
         <div class="ledger-row-details">
           <div>
             <p class="detail-text">${srv.details}</p>
-            <div class="detail-meta" style="margin-top:10px;">
+            <div class="detail-meta" style="margin-top:8px;">
               <span><strong>Длительность:</strong> ${srv.duration}</span>
-              <span><strong>Оборудование / Препарат:</strong> ${srv.device}</span>
+              ${srv.device ? `<span><strong>Оборудование / Препарат:</strong> ${srv.device}</span>` : ''}
             </div>
-            ${srv.course ? `
-              <div class="course-offer-box">
-                <div>
-                  <div class="course-label">Выгодный абонемент · ${srv.course.label}</div>
-                  <div class="course-val">${srv.course.price} <span class="course-save">(${srv.course.saving})</span></div>
-                </div>
-                <button type="button" class="btn-solid" style="padding:10px 16px;" onclick="openBookingDrawer('${srv.title} (${srv.course.label})', '${srv.course.price}')">
-                  Выбрать курс
-                </button>
-              </div>
-            ` : ''}
+            ${srv.courseNote ? `<div class="course-inline-note" style="margin-top:6px;">${srv.courseNote}</div>` : ''}
           </div>
-          <div style="text-align:right;">
+          <div class="detail-actions">
             <button
               type="button"
               class="btn-editorial"
               onclick="openBookingDrawer('${srv.title}', '${srv.price}')"
             >
-              Запись на 1 сеанс
+              Записаться
             </button>
           </div>
         </div>
@@ -159,7 +190,67 @@ document.querySelectorAll('.filter-link').forEach(btn => {
   });
 });
 
-// 3. Выезжающие шторки и пошаговая запись
+// 3. Рендер врачей и стандартов
+function renderDoctors(list) {
+  const grid = document.getElementById('specialistsGrid');
+  if (!grid || !Array.isArray(list) || !list.length) return;
+  grid.classList.toggle('has-two', list.length > 1);
+
+  grid.innerHTML = list.map(doc => {
+    const chips = String(doc.chips || '').split(',').map(c => c.trim()).filter(Boolean);
+    return `
+      <article class="specialist-card">
+        <div class="specialist-photo">
+          <img
+            src="${doc.image || 'doctor-smolina.jpg'}"
+            alt="${doc.name}"
+            onerror="handleImgFallback(this, '${doc.name}')"
+          />
+        </div>
+        <div class="specialist-body">
+          <div>
+            <span class="eyebrow">${doc.badge || 'Специалист клиники'}</span>
+            <h3 class="specialist-name">${doc.name}</h3>
+            <p class="specialist-roles" style="margin:6px 0 12px;">${doc.roles}</p>
+            <p class="specialist-bio">${doc.bio}</p>
+          </div>
+          <div>
+            <div class="credentials-strip">
+              ${chips.map(ch => `<span class="cred-chip">${ch}</span>`).join('')}
+            </div>
+            <button type="button" class="btn-solid" style="width:100%;margin-top:8px;" onclick="openBookingDrawer('Приём: ${doc.name}', 'по прайсу')">
+              Записаться к специалисту
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderStandards(list) {
+  const grid = document.getElementById('standardsGrid');
+  if (!grid || !Array.isArray(list) || !list.length) return;
+
+  grid.innerHTML = list.map(st => `
+    <article class="triptych-item">
+      <div class="triptych-img">
+        <img
+          src="${st.image || 'icoone-body.jpg'}"
+          alt="${st.title}"
+          onerror="handleImgFallback(this, '${st.title}')"
+        />
+      </div>
+      <div class="triptych-meta">
+        <span class="triptych-index">${st.indexLabel || ''}</span>
+        <h3>${st.title}</h3>
+        <p>${st.description}</p>
+      </div>
+    </article>
+  `).join('');
+}
+
+// 4. Пошаговая онлайн-запись с валидацией
 const bookingState = {
   step: 1,
   category: 'hardware',
@@ -243,9 +334,14 @@ function renderBookingStep() {
           <span class="choice-price">→</span>
         </button>
       `).join('')}
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line-light);">
+        <a href="https://dikidi.ru/ru/profile/bellamedica_981822" target="_blank" rel="noopener" class="btn-ghost" style="display:block;width:100%;">
+          Выбрать свободное окно сразу в DIKIDI
+        </a>
+      </div>
     `;
   } else if (bookingState.step === 2) {
-    const list = CLINICAL_SERVICES.filter(s => s.category === bookingState.category);
+    const list = servicesList.filter(s => s.category === bookingState.category);
     body.innerHTML = `
       <span class="eyebrow">Шаг 2 из 4 · Процедура</span>
       <p style="font-size:14px;color:var(--ink-dark-muted);margin-bottom:16px;">Уточните желаемую процедуру:</p>
@@ -253,7 +349,7 @@ function renderBookingStep() {
         <button type="button" class="choice-item ${bookingState.service === s.title ? 'selected' : ''}" onclick="chooseBookingProc('${s.title}', '${s.price}')">
           <div>
             <div class="choice-name">${s.title}</div>
-            <div class="choice-sub">${s.duration} · ${s.device}</div>
+            <div class="choice-sub">${s.duration}</div>
           </div>
           <span class="choice-price">${s.price}</span>
         </button>
@@ -283,7 +379,7 @@ function renderBookingStep() {
         `).join('')}
       </div>
       <p style="font-size:12px;color:var(--ink-dark-muted);margin-bottom:18px;">
-        Точное окно подтвердит администратор по расписанию DIKIDI после получения заявки.
+        Администратор свяжется с вами и зафиксирует окно в расписании DIKIDI.
       </p>
       <div class="drawer-actions">
         <button type="button" class="btn-ghost" onclick="setBookingStep(2)">Назад</button>
@@ -303,7 +399,7 @@ function renderBookingStep() {
       </div>
       <div class="field-block">
         <label class="field-label" for="patientPhone">Контактный телефон</label>
-        <input type="tel" id="patientPhone" class="field-input" placeholder="+7 (___) ___-__-__" value="${bookingState.phone}" />
+        <input type="tel" id="patientPhone" inputmode="tel" class="field-input" placeholder="+7 (999) 123-45-67" value="${bookingState.phone}" />
       </div>
       <label class="consent-box">
         <input type="checkbox" id="patientConsent" ${bookingState.consent ? 'checked' : ''} />
@@ -314,6 +410,7 @@ function renderBookingStep() {
         <button type="button" class="btn-solid" style="flex:1;" onclick="confirmBooking()">Подтвердить запись</button>
       </div>
     `;
+    attachInputValidators();
   } else if (bookingState.step === 5) {
     body.innerHTML = `
       <div style="background:var(--bg-paper);border:1px solid var(--line-light);padding:24px 20px;">
@@ -324,7 +421,10 @@ function renderBookingStep() {
         <p style="font-size:14px;color:var(--ink-dark-muted);margin-bottom:18px;">
           Администратор клиники Bella Medica получил запрос на <strong>${bookingState.service}</strong> (${bookingState.date}, ${bookingState.time}) и свяжется с вами для подтверждения окна в DIKIDI.
         </p>
-        <button type="button" class="btn-editorial" style="width:100%;border-color:var(--ink-dark);color:var(--ink-dark);" onclick="forceCloseDrawers()">Вернуться на сайт</button>
+        <a href="https://dikidi.ru/ru/profile/bellamedica_981822" target="_blank" rel="noopener" class="btn-solid" style="display:block;width:100%;margin-bottom:10px;">
+          Открыть календарь DIKIDI
+        </a>
+        <button type="button" class="btn-ghost" style="width:100%;" onclick="forceCloseDrawers()">Вернуться на сайт</button>
       </div>
     `;
   }
@@ -362,9 +462,14 @@ async function confirmBooking() {
   const name = document.getElementById('patientName').value.trim();
   const phone = document.getElementById('patientPhone').value.trim();
   const consent = document.getElementById('patientConsent').checked;
+  const phoneDigits = phone.replace(/\D/g, '');
 
-  if (!name || !phone) {
-    showToastBanner('Укажите имя и номер телефона');
+  if (name.length < 2) {
+    showToastBanner('Введите корректное имя (минимум 2 буквы)');
+    return;
+  }
+  if (phoneDigits.length !== 11) {
+    showToastBanner('Введите полный номер телефона из 11 цифр');
     return;
   }
   if (!consent) {
@@ -400,7 +505,7 @@ async function confirmBooking() {
   renderBookingStep();
 }
 
-// 4. Синхронизация оффера и отзывов
+// 5. Синхронизация с Google Apps Script
 function syncOfferDOM(tag, text) {
   const tTag = document.getElementById('tickerTag');
   const tText = document.getElementById('tickerText');
@@ -435,9 +540,12 @@ function showToastBanner(msg) {
   setTimeout(() => toast.classList.remove('visible'), 2600);
 }
 
-// 5. Инициализация и scroll-анимации
 async function initSite() {
+  renderDoctors(doctorsList);
+  renderStandards(standardsList);
   renderReviews(DEFAULT_REVIEWS);
+  renderConcierge();
+  renderPriceLedger();
 
   if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.startsWith('https://')) {
     try {
@@ -447,6 +555,19 @@ async function initSite() {
         if (remoteData.offer && remoteData.offer.text) {
           syncOfferDOM(remoteData.offer.tag, remoteData.offer.text);
         }
+        if (remoteData.services && remoteData.services.length) {
+          servicesList = remoteData.services;
+          openServiceId = servicesList[0].id;
+          renderPriceLedger();
+        }
+        if (remoteData.doctors && remoteData.doctors.length) {
+          doctorsList = remoteData.doctors;
+          renderDoctors(doctorsList);
+        }
+        if (remoteData.standards && remoteData.standards.length) {
+          standardsList = remoteData.standards;
+          renderStandards(standardsList);
+        }
         if (remoteData.reviews && remoteData.reviews.length) {
           renderReviews(remoteData.reviews);
         }
@@ -455,26 +576,6 @@ async function initSite() {
       console.log('Используются локальные данные');
     }
   }
-
-  renderConcierge();
-  renderPriceLedger();
-  initScrollReveal();
-}
-
-function initScrollReveal() {
-  const targets = document.querySelectorAll('.section-bordered, .triptych-item, .editorial-frame, .review-card, .offer-card');
-  targets.forEach(el => el.classList.add('reveal-on-scroll'));
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  targets.forEach(el => observer.observe(el));
 }
 
 initSite();
