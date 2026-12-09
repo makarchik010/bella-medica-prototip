@@ -263,6 +263,14 @@ const bookingState = {
   consent: true
 };
 
+function openCurrentOfferBooking() {
+  const tagEl = document.getElementById('tickerTag');
+  const textEl = document.getElementById('tickerText');
+  const offerTitle = textEl ? textEl.textContent.trim() : 'Спецпредложение месяца';
+  const offerTag = tagEl ? tagEl.textContent.trim() : 'По акции';
+  openBookingDrawer(offerTitle, offerTag);
+}
+
 function openBookingDrawer(serviceName, servicePrice) {
   const dates = getUpcomingDates();
   if (!dates.includes(bookingState.date)) {
