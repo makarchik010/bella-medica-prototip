@@ -171,7 +171,21 @@
       return new Promise((resolve) => {
         if (!file) return resolve('');
         const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxWidth = 1200;
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = () => resolve(e.target.result);
+          img.src = e.target.result;
+        };
         reader.readAsDataURL(file);
       });
     }
@@ -212,7 +226,6 @@
         document.getElementById('offerTag').value = data.offer.tag || '';
         document.getElementById('offerText').value = data.offer.text || '';
 
-        // Услуги
         document.getElementById('servicesList').innerHTML = (data.services || []).map(s => `
           <div class="item">
             <div>
@@ -224,7 +237,6 @@
           </div>
         `).join('');
 
-        // Врачи
         document.getElementById('doctorsList').innerHTML = (data.doctors || []).map(d => `
           <div class="item">
             <div>
@@ -236,7 +248,6 @@
           </div>
         `).join('');
 
-        // Стандарты
         document.getElementById('standardsEditor').innerHTML = (data.standards || []).map((st, idx) => `
           <div style="border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:#FAF8F4;">
             <label>Подзаголовок карточки #${idx + 1}</label>
@@ -251,7 +262,6 @@
           </div>
         `).join('');
 
-        // Отзывы
         document.getElementById('reviewsList').innerHTML = (data.reviews || []).map(r => `
           <div class="item">
             <div>
@@ -263,7 +273,6 @@
           </div>
         `).join('');
 
-        // Заявки
         document.getElementById('leadsList').innerHTML = (data.leads || []).map(l => `
           <div class="item">
             <div>
@@ -321,7 +330,7 @@
     async function addDoctor() {
       const name = document.getElementById('docName').value.trim();
       if (!name) return showToast('Введите ФИО специалиста');
-      showToast('Загружаем фото и сохраняем...');
+      showToast('Сжимаем фото и сохраняем...');
       const file = document.getElementById('docFile').files[0];
       const imageBase64 = await fileToBase64(file);
 
@@ -341,7 +350,7 @@
     }
 
     async function saveStandard(id) {
-      showToast('Сохраняем...');
+      showToast('Сжимаем фото и сохраняем...');
       const file = document.getElementById('st-file-' + id).files[0];
       const imageBase64 = await fileToBase64(file);
 
