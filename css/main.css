@@ -22,11 +22,16 @@
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-- {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 html {
@@ -41,11 +46,15 @@ html {
 
 body {
   background: var(--bg-silk);
-  overflow-x: hidden;
 }
 
 section[id], footer[id] {
   scroll-margin-top: 94px;
+}
+
+section, footer, .container, .concierge-grid, .protocol-stage, .concern-list, .price-ledger {
+  max-width: 100%;
+  min-width: 0;
 }
 
 .container {
@@ -1603,6 +1612,55 @@ section[id], footer[id] {
 .toast-banner.visible {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile Narrow Screens Fix */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 14px;
+  }
+  .header-grid {
+    gap: 8px;
+    height: 60px;
+  }
+  .brand-title {
+    font-size: 16px;
+    letter-spacing: 0.1em;
+  }
+  .brand-meta {
+    font-size: 7.5px;
+    letter-spacing: 0.08em;
+  }
+  .btn-editorial {
+    padding: 8px 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+  }
+  .ticker-left {
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .hero-headline {
+    font-size: 27px;
+  }
+  .section-heading {
+    font-size: 25px;
+  }
+  .ledger-row-main {
+    padding: 16px 14px;
+    gap: 10px;
+  }
+  .row-title {
+    font-size: 16.5px;
+  }
+  .row-price {
+    font-size: 13.5px;
+  }
+  .mobile-nav {
+    padding: 8px 14px;
+  }
 }
 
 @media (max-width: 859px) {
