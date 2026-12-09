@@ -9,6 +9,7 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://bella-medicaprot.skovtech.ru/" />
 
+  <!-- OpenGraph для соцсетей и мессенджеров -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="BELLA MEDICA" />
@@ -420,3 +421,165 @@
             </a>
             <a href="https://2gis.ru/izhevsk/search/Пушкинская%20286" target="_blank" rel="noopener" class="btn-ghost">
               Открыть в 2ГИС
+            </a>
+          </div>
+        </div>
+
+        <div class="map-frame-wrap">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?text=Bella%20Medica%20Ижевск%20Пушкинская%20286&z=17"
+            width="100%"
+            height="100%"
+            frameborder="0"
+            loading="lazy"
+            title="Карта проезда в клинику Bella Medica, Ижевск, ул. Пушкинская, 286"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architectural Contacts & Footer -->
+  <footer id="contacts" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="eyebrow">Адрес клиники</span>
+          <p class="footer-strong">г. Ижевск, ул. Пушкинская, 286</p>
+          <p class="footer-muted">Отдельный вход со стороны ул. 10 лет Октября</p>
+        </div>
+
+        <div class="footer-col">
+          <span class="eyebrow">Часы приёма</span>
+          <p class="footer-strong">Пн – Пт: 09:00 – 20:00</p>
+          <p class="footer-muted">Сб – Вс: 10:00 – 18:00 · По предварительной записи</p>
+        </div>
+
+        <div class="footer-col">
+          <span class="eyebrow">Быстрая связь и запись</span>
+          <p><a href="tel:+79800426632" class="footer-phone">+7 (980) 042-66-32</a></p>
+          <div class="footer-links-row">
+            <a href="https://dikidi.ru/ru/profile/bellamedica_981822" target="_blank" rel="noopener" class="footer-chip-link">
+              Онлайн-запись DIKIDI
+            </a>
+            <a href="https://vk.com/bellamedica_izh" target="_blank" rel="noopener" class="footer-chip-link">
+              ВКонтакте
+            </a>
+            <a href="https://t.me/+79800426632" target="_blank" rel="noopener" class="footer-chip-link">
+              Telegram
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <div>
+          <span>© 2026 Клиника врачебной и эстетической косметологии «Bella Medica». ИП Смолина Наталья Владимировна (ИНН 183309393902).</span><br />
+          <span>Медицинская лицензия № ЛО-18-01-002518 от 11.09.2018. Имеются противопоказания, необходима консультация врача.</span>
+        </div>
+        <div style="text-align:right;">
+          <a href="#" onclick="openPolicyDrawer(event)" class="footer-policy-link">Политика конфиденциальности</a>
+        </div>
+      </div>
+
+      <div class="skov-stamp-row">
+        <a href="https://skovtech.ru" target="_blank" rel="noopener" class="skov-stamp">
+          ENGINEERED BY SKOV TECHNOLOGIES
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="mobile-bottom-bar" aria-label="Быстрые действия">
+    <a href="tel:+79800426632" class="mobile-bar-call">Позвонить</a>
+    <button type="button" class="mobile-bar-book" onclick="openBookingDrawer()">Записаться онлайн</button>
+  </div>
+
+  <!-- Slide-Over Drawer: Online Booking -->
+  <div class="drawer-overlay" id="bookingOverlay" onclick="closeAllDrawers(event)">
+    <aside class="drawer-panel" aria-label="Онлайн-запись в клинику">
+      <div class="drawer-top">
+        <div>
+          <span class="eyebrow">Онлайн-запись · Bella Medica</span>
+          <h3 class="drawer-title">Резервирование визита</h3>
+        </div>
+        <button type="button" class="drawer-close" onclick="forceCloseDrawers()" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="drawer-progress">
+        <div class="progress-seg active" id="pSeg1"></div>
+        <div class="progress-seg" id="pSeg2"></div>
+        <div class="progress-seg" id="pSeg3"></div>
+        <div class="progress-seg" id="pSeg4"></div>
+      </div>
+
+      <div class="drawer-body" id="bookingDrawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Slide-Over Drawer: Medical License & Credentials -->
+  <div class="drawer-overlay" id="licenseOverlay" onclick="closeAllDrawers(event)">
+    <aside class="drawer-panel" aria-label="Медицинская лицензия и сертификаты">
+      <div class="drawer-top">
+        <div>
+          <span class="eyebrow">Реестр Росздравнадзора</span>
+          <h3 class="drawer-title">Лицензия и квалификация</h3>
+        </div>
+        <button type="button" class="drawer-close" onclick="forceCloseDrawers()" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="drawer-body" style="font-size:13.5px;color:var(--ink-dark-muted);line-height:1.65;">
+        <div style="background:var(--bg-paper);border:1px solid var(--line-light);padding:18px;margin-bottom:16px;">
+          <div class="eyebrow">Лицензия на медицинскую деятельность</div>
+          <p style="color:var(--ink-dark);font-weight:500;margin-bottom:6px;">№ ЛО-18-01-002518 от 11 сентября 2018 г.</p>
+          <p>Выдана Министерством здравоохранения Удмуртской Республики. Разрешённые виды работ (услуг): косметология, дерматовенерология, сестринское дело в косметологии.</p>
+        </div>
+
+        <div style="background:var(--bg-paper);border:1px solid var(--line-light);padding:18px;margin-bottom:16px;">
+          <div class="eyebrow">Реквизиты клиники</div>
+          <p><strong>Наименование:</strong> ИП Смолина Наталья Владимировна</p>
+          <p><strong>ИНН:</strong> 183309393902 · <strong>ОГРНИП:</strong> 318183200049642</p>
+          <p><strong>Адрес оказания услуг:</strong> 426008, Удмуртская Республика, г. Ижевск, ул. Пушкинская, д. 286</p>
+        </div>
+
+        <div style="background:var(--bg-paper);border:1px solid var(--line-light);padding:18px;margin-bottom:20px;">
+          <div class="eyebrow">Сертификация специалистов</div>
+          <ul style="padding-left:18px;color:var(--ink-dark);font-size:13px;">
+            <li style="margin-bottom:6px;">Высшее медицинское образование (ИГМА), ординатура по дерматовенерологии и косметологии</li>
+            <li style="margin-bottom:6px;">Сертифицированный тренер и специалист по нитевым методам APTOS</li>
+            <li style="margin-bottom:6px;">Официальная аттестация Merz Aesthetics (Radiesse, Belotero, Ксеомин)</li>
+            <li>Сертификация по аппаратным платформам Icoone Laser, BTL Exilis, REVIXAN</li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn-solid" style="width:100%;" onclick="forceCloseDrawers()">Закрыть</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Slide-Over Drawer: 152-FZ Privacy Policy -->
+  <div class="drawer-overlay" id="policyOverlay" onclick="closeAllDrawers(event)">
+    <aside class="drawer-panel" aria-label="Политика обработки персональных данных">
+      <div class="drawer-top">
+        <div>
+          <span class="eyebrow">Федеральный закон № 152-ФЗ</span>
+          <h3 class="drawer-title">Политика конфиденциальности</h3>
+        </div>
+        <button type="button" class="drawer-close" onclick="forceCloseDrawers()" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="drawer-body" style="font-size:13px;color:var(--ink-dark-muted);line-height:1.65;">
+        <p style="margin-bottom:12px;"><strong>Оператор персональных данных:</strong> ИП Смолина Наталья Владимировна (ИНН 183309393902), клиника «Bella Medica», г. Ижевск, ул. Пушкинская, 286.</p>
+        <p style="margin-bottom:12px;"><strong>Цель обработки:</strong> запись на приём к специалистам клиники, подтверждение времени визита администратором и информирование о статусе заявки.</p>
+        <p style="margin-bottom:12px;"><strong>Перечень данных:</strong> имя и контактный номер телефона, передаваемые добровольно через форму онлайн-записи.</p>
+        <p style="margin-bottom:20px;">Данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ. Согласие может быть отозвано в любой момент по телефону +7 (980) 042-66-32.</p>
+        <button type="button" class="btn-editorial" style="width:100%;border-color:var(--ink-dark);color:var(--ink-dark);" onclick="forceCloseDrawers()">Понятно</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast-banner" id="toastBanner">Уведомление</div>
+
+  <script src="js/data.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+</body>
+</html>
