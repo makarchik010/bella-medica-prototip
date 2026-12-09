@@ -8,27 +8,26 @@
   <style>
     :root { --bg:#F5F2EC; --card:#FFFFFF; --dark:#141210; --muted:#6B665F; --gold:#B89668; --line:#E5E0D8; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Golos Text', sans-serif; background:var(--bg); color:var(--dark); padding:28px 16px; }
-    .wrap { max-width:860px; margin:0 auto; }
-    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--line); margin-bottom:24px; }
-    .top h1 { font-size:22px; font-weight:600; }
-    .top p { font-size:13px; color:var(--muted); margin-top:2px; }
+    body { font-family:'Golos Text', sans-serif; background:var(--bg); color:var(--dark); padding:24px 14px; }
+    .wrap { max-width:900px; margin:0 auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--line); margin-bottom:20px; }
+    .top h1 { font-size:20px; font-weight:600; }
+    .top p { font-size:12.5px; color:var(--muted); margin-top:2px; }
     .btn-out { background:none; border:none; color:#C0392B; font-size:13px; font-weight:500; cursor:pointer; }
-    .tabs { display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap; }
-    .tab { background:var(--card); border:1px solid var(--line); padding:10px 18px; border-radius:10px; font-size:14px; font-weight:500; cursor:pointer; color:var(--dark); }
+    .tabs { display:flex; gap:8px; margin-bottom:20px; overflow-x:auto; padding-bottom:4px; }
+    .tab { background:var(--card); border:1px solid var(--line); padding:9px 15px; border-radius:10px; font-size:13.5px; font-weight:500; cursor:pointer; color:var(--dark); white-space:nowrap; }
     .tab.active { background:var(--dark); color:#fff; border-color:var(--dark); }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin-bottom:20px; }
-    .card h2 { font-size:18px; margin-bottom:16px; }
-    label { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:6px; }
-    input, textarea { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-family:inherit; font-size:14px; margin-bottom:16px; outline:none; }
-    input:focus, textarea:focus { border-color:var(--dark); }
-    .btn-primary { background:var(--gold); color:#fff; border:none; padding:12px 22px; border-radius:10px; font-size:14px; font-weight:500; cursor:pointer; }
-    .btn-primary:hover { opacity:0.92; }
-    .item { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; padding:14px; border:1px solid var(--line); border-radius:12px; margin-bottom:10px; background:#FAF8F4; }
-    .btn-del { background:#FDECEC; color:#C0392B; border:none; padding:7px 12px; border-radius:8px; font-size:12px; font-weight:500; cursor:pointer; white-space:nowrap; }
-    .login-box { max-width:380px; margin:80px auto; background:var(--card); padding:28px; border-radius:16px; border:1px solid var(--line); text-align:center; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 18px; margin-bottom:18px; }
+    .card h2 { font-size:17px; margin-bottom:14px; }
+    label { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:5px; }
+    input, textarea, select { width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:10px; font-family:inherit; font-size:14px; margin-bottom:14px; outline:none; background:#fff; }
+    input:focus, textarea:focus, select:focus { border-color:var(--dark); }
+    .btn-primary { background:var(--gold); color:#fff; border:none; padding:12px 20px; border-radius:10px; font-size:14px; font-weight:500; cursor:pointer; }
+    .item { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:14px; border:1px solid var(--line); border-radius:12px; margin-bottom:10px; background:#FAF8F4; }
+    .btn-del { background:#FDECEC; color:#C0392B; border:none; padding:7px 11px; border-radius:8px; font-size:12px; font-weight:500; cursor:pointer; white-space:nowrap; }
+    .login-box { max-width:360px; margin:70px auto; background:var(--card); padding:26px; border-radius:16px; border:1px solid var(--line); text-align:center; }
     .hidden { display:none !important; }
-    .toast { position:fixed; bottom:20px; right:20px; background:var(--dark); color:#fff; padding:12px 18px; border-radius:10px; font-size:13px; opacity:0; transition:0.3s; pointer-events:none; }
+    .toast { position:fixed; bottom:20px; right:20px; background:var(--dark); color:#fff; padding:12px 18px; border-radius:10px; font-size:13px; opacity:0; transition:0.3s; pointer-events:none; z-index:99; }
     .toast.show { opacity:1; }
   </style>
 </head>
@@ -36,7 +35,7 @@
 
   <div id="loginView" class="login-box">
     <h2 style="margin-bottom:6px;">Bella Medica Admin</h2>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">Введите пароль для управления сайтом</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Введите пароль для управления сайтом</p>
     <input type="password" id="passInput" placeholder="Пароль" onkeydown="if(event.key==='Enter') login()" />
     <button class="btn-primary" style="width:100%;" onclick="login()">Войти в панель</button>
   </div>
@@ -51,22 +50,86 @@
     </div>
 
     <div class="tabs">
-      <button class="tab active" onclick="switchTab('offer', this)">Акция на главной</button>
-      <button class="tab" onclick="switchTab('reviews', this)">Отзывы пациентов</button>
-      <button class="tab" onclick="switchTab('leads', this)">Заявки с сайта</button>
+      <button class="tab active" onclick="switchTab('offer', this)">Акция</button>
+      <button class="tab" onclick="switchTab('services', this)">Услуги и прайс</button>
+      <button class="tab" onclick="switchTab('doctors', this)">Врачи</button>
+      <button class="tab" onclick="switchTab('standards', this)">Оборудование и стандарты</button>
+      <button class="tab" onclick="switchTab('reviews', this)">Отзывы</button>
+      <button class="tab" onclick="switchTab('leads', this)">Заявки</button>
     </div>
 
-    <!-- Вкладка 1: Акция -->
+    <!-- 1. Акция -->
     <div id="tab-offer" class="card">
-      <h2>Текущая акция (верхняя строка + главная карточка)</h2>
-      <label>Короткий тег (плашка)</label>
-      <input type="text" id="offerTag" placeholder="Например: Декабрьский протокол" />
+      <h2>Акция месяца (верхняя строка + главная карточка)</h2>
+      <label>Короткая плашка</label>
+      <input type="text" id="offerTag" />
       <label>Текст предложения</label>
-      <textarea id="offerText" rows="3" placeholder="Полный текст акции..."></textarea>
-      <button class="btn-primary" onclick="saveOffer()">Сохранить на сайт</button>
+      <textarea id="offerText" rows="3"></textarea>
+      <button class="btn-primary" onclick="saveOffer()">Сохранить акцию</button>
     </div>
 
-    <!-- Вкладка 2: Отзывы -->
+    <!-- 2. Услуги и прайс -->
+    <div id="tab-services" class="hidden">
+      <div class="card">
+        <h2>Добавить услугу в прайс</h2>
+        <label>Направление</label>
+        <select id="srvCat">
+          <option value="hardware">Аппаратная косметология</option>
+          <option value="injection">Инъекционная косметология</option>
+          <option value="aesthetic">Эстетика, акне и трихология</option>
+        </select>
+        <label>Название процедуры</label>
+        <input type="text" id="srvTitle" placeholder="Например: Биоревитализация Novacutan" />
+        <label>Цена</label>
+        <input type="text" id="srvPrice" placeholder="Например: 12 500 ₽" />
+        <label>Длительность</label>
+        <input type="text" id="srvDur" placeholder="Например: 45 мин" />
+        <label>Аппарат или препарат</label>
+        <input type="text" id="srvDevice" placeholder="Например: Novacutan YBio (Франция)" />
+        <label>Описание</label>
+        <textarea id="srvDetails" rows="2" placeholder="Короткое описание процедуры..."></textarea>
+        <button class="btn-primary" onclick="addService()">Добавить услугу</button>
+      </div>
+      <div class="card">
+        <h2>Текущий прайс-лист</h2>
+        <div id="servicesList">Загрузка...</div>
+      </div>
+    </div>
+
+    <!-- 3. Врачи -->
+    <div id="tab-doctors" class="hidden">
+      <div class="card">
+        <h2>Добавить специалиста</h2>
+        <label>Должность / статус</label>
+        <input type="text" id="docBadge" placeholder="Например: Врач-косметолог" />
+        <label>ФИО специалиста</label>
+        <input type="text" id="docName" placeholder="Например: Иванова Анна Сергеевна" />
+        <label>Специализации</label>
+        <input type="text" id="docRoles" placeholder="Косметолог · Дерматолог" />
+        <label>О враче</label>
+        <textarea id="docBio" rows="3" placeholder="Опыт работы, ключевые методики..."></textarea>
+        <label>Сертификаты (через запятую)</label>
+        <input type="text" id="docChips" placeholder="Высшее мед. образование, Icoone Laser, SkinHale" />
+        <label>Фотография врача</label>
+        <input type="file" id="docFile" accept="image/*" />
+        <button class="btn-primary" onclick="addDoctor()">Добавить врача</button>
+      </div>
+      <div class="card">
+        <h2>Специалисты на сайте</h2>
+        <div id="doctorsList">Загрузка...</div>
+      </div>
+    </div>
+
+    <!-- 4. Стандарты и оборудование -->
+    <div id="tab-standards" class="hidden">
+      <div class="card">
+        <h2>Карточки «Медицинский стандарт и оборудование»</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Вы можете обновить текст или загрузить новое фото для любой из 3 карточек.</p>
+        <div id="standardsEditor">Загрузка...</div>
+      </div>
+    </div>
+
+    <!-- 5. Отзывы -->
     <div id="tab-reviews" class="hidden">
       <div class="card">
         <h2>Добавить новый отзыв</h2>
@@ -84,7 +147,7 @@
       </div>
     </div>
 
-    <!-- Вкладка 3: Заявки -->
+    <!-- 6. Заявки -->
     <div id="tab-leads" class="card hidden">
       <h2>Последние заявки с сайта</h2>
       <div id="leadsList">Загрузка...</div>
@@ -101,7 +164,16 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
     }
 
     async function login() {
@@ -126,7 +198,7 @@
     function switchTab(name, btn) {
       document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      ['offer', 'reviews', 'leads'].forEach(t => {
+      ['offer', 'services', 'doctors', 'standards', 'reviews', 'leads'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
       });
     }
@@ -140,20 +212,59 @@
         document.getElementById('offerTag').value = data.offer.tag || '';
         document.getElementById('offerText').value = data.offer.text || '';
 
-        const revEl = document.getElementById('reviewsList');
-        revEl.innerHTML = (data.reviews || []).map(r => `
+        // Услуги
+        document.getElementById('servicesList').innerHTML = (data.services || []).map(s => `
+          <div class="item">
+            <div>
+              <div style="font-size:11px;color:var(--gold);font-weight:600;text-transform:uppercase;">${s.categoryLabel}</div>
+              <div style="font-size:14.5px;font-weight:600;margin:2px 0;">${s.title} — ${s.price}</div>
+              <div style="font-size:12.5px;color:var(--muted);">${s.details}</div>
+            </div>
+            <button class="btn-del" onclick="deleteItem('admin_delete_service', '${s.id}')">Удалить</button>
+          </div>
+        `).join('');
+
+        // Врачи
+        document.getElementById('doctorsList').innerHTML = (data.doctors || []).map(d => `
+          <div class="item">
+            <div>
+              <div style="font-size:11px;color:var(--gold);font-weight:600;text-transform:uppercase;">${d.badge}</div>
+              <div style="font-size:15px;font-weight:600;margin:2px 0;">${d.name}</div>
+              <div style="font-size:12.5px;color:var(--muted);">${d.roles}</div>
+            </div>
+            <button class="btn-del" onclick="deleteItem('admin_delete_doctor', '${d.id}')">Удалить</button>
+          </div>
+        `).join('');
+
+        // Стандарты
+        document.getElementById('standardsEditor').innerHTML = (data.standards || []).map((st, idx) => `
+          <div style="border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:#FAF8F4;">
+            <label>Подзаголовок карточки #${idx + 1}</label>
+            <input type="text" id="st-idx-${st.id}" value="${st.indexLabel}" />
+            <label>Заголовок</label>
+            <input type="text" id="st-title-${st.id}" value="${st.title}" />
+            <label>Описание</label>
+            <textarea id="st-desc-${st.id}" rows="2">${st.description}</textarea>
+            <label>Заменить фото (необязательно)</label>
+            <input type="file" id="st-file-${st.id}" accept="image/*" />
+            <button class="btn-primary" onclick="saveStandard('${st.id}')">Сохранить карточку</button>
+          </div>
+        `).join('');
+
+        // Отзывы
+        document.getElementById('reviewsList').innerHTML = (data.reviews || []).map(r => `
           <div class="item">
             <div>
               <div style="font-size:11px;color:var(--gold);font-weight:600;text-transform:uppercase;">${r.procedure}</div>
               <div style="font-size:13.5px;margin:4px 0;">«${r.text}»</div>
               <div style="font-size:12px;color:var(--muted);"><strong>${r.author}</strong></div>
             </div>
-            <button class="btn-del" onclick="deleteReview('${r.id}')">Удалить</button>
+            <button class="btn-del" onclick="deleteItem('admin_delete_review', '${r.id}')">Удалить</button>
           </div>
-        `).join('') || '<p style="color:var(--muted);font-size:13px;">Отзывов пока нет</p>';
+        `).join('');
 
-        const leadsEl = document.getElementById('leadsList');
-        leadsEl.innerHTML = (data.leads || []).map(l => `
+        // Заявки
+        document.getElementById('leadsList').innerHTML = (data.leads || []).map(l => `
           <div class="item">
             <div>
               <div style="font-size:14px;font-weight:600;">${l.name} · <a href="tel:${l.phone}" style="color:var(--dark);">${l.phone}</a></div>
@@ -169,16 +280,81 @@
       }
     }
 
-    async function saveOffer() {
+    async function postAdmin(payload) {
       await fetch(GAS_URL, {
         method: 'POST', mode: 'no-cors',
-        body: JSON.stringify({
-          source: 'admin_update_offer', pass: currentPass,
-          tag: document.getElementById('offerTag').value.trim(),
-          text: document.getElementById('offerText').value.trim()
-        })
+        body: JSON.stringify({ ...payload, pass: currentPass })
       });
-      showToast('Акция обновлена на сайте!');
+    }
+
+    async function saveOffer() {
+      await postAdmin({
+        source: 'admin_update_offer',
+        tag: document.getElementById('offerTag').value.trim(),
+        text: document.getElementById('offerText').value.trim()
+      });
+      showToast('Акция обновлена!');
+    }
+
+    async function addService() {
+      const catEl = document.getElementById('srvCat');
+      const title = document.getElementById('srvTitle').value.trim();
+      const price = document.getElementById('srvPrice').value.trim();
+      if (!title || !price) return showToast('Укажите название и цену');
+
+      await postAdmin({
+        source: 'admin_add_service',
+        category: catEl.value,
+        categoryLabel: catEl.options[catEl.selectedIndex].text,
+        title, price,
+        duration: document.getElementById('srvDur').value.trim() || '45 мин',
+        device: document.getElementById('srvDevice').value.trim(),
+        details: document.getElementById('srvDetails').value.trim()
+      });
+      document.getElementById('srvTitle').value = '';
+      document.getElementById('srvPrice').value = '';
+      document.getElementById('srvDetails').value = '';
+      showToast('Услуга добавлена!');
+      setTimeout(loadData, 1200);
+    }
+
+    async function addDoctor() {
+      const name = document.getElementById('docName').value.trim();
+      if (!name) return showToast('Введите ФИО специалиста');
+      showToast('Загружаем фото и сохраняем...');
+      const file = document.getElementById('docFile').files[0];
+      const imageBase64 = await fileToBase64(file);
+
+      await postAdmin({
+        source: 'admin_add_doctor',
+        badge: document.getElementById('docBadge').value.trim() || 'Специалист клиники',
+        name,
+        roles: document.getElementById('docRoles').value.trim(),
+        bio: document.getElementById('docBio').value.trim(),
+        chips: document.getElementById('docChips').value.trim(),
+        imageBase64
+      });
+      document.getElementById('docName').value = '';
+      document.getElementById('docBio').value = '';
+      showToast('Специалист добавлен!');
+      setTimeout(loadData, 1500);
+    }
+
+    async function saveStandard(id) {
+      showToast('Сохраняем...');
+      const file = document.getElementById('st-file-' + id).files[0];
+      const imageBase64 = await fileToBase64(file);
+
+      await postAdmin({
+        source: 'admin_update_standard',
+        id,
+        indexLabel: document.getElementById('st-idx-' + id).value.trim(),
+        title: document.getElementById('st-title-' + id).value.trim(),
+        description: document.getElementById('st-desc-' + id).value.trim(),
+        imageBase64
+      });
+      showToast('Карточка обновлена!');
+      setTimeout(loadData, 1500);
     }
 
     async function addReview() {
@@ -187,10 +363,7 @@
       const text = document.getElementById('revText').value.trim();
       if (!author || !text) return showToast('Заполните имя и текст');
 
-      await fetch(GAS_URL, {
-        method: 'POST', mode: 'no-cors',
-        body: JSON.stringify({ source: 'admin_add_review', pass: currentPass, procedure, author, text })
-      });
+      await postAdmin({ source: 'admin_add_review', procedure, author, text });
       document.getElementById('revProc').value = '';
       document.getElementById('revAuthor').value = '';
       document.getElementById('revText').value = '';
@@ -198,12 +371,9 @@
       setTimeout(loadData, 1000);
     }
 
-    async function deleteReview(id) {
-      await fetch(GAS_URL, {
-        method: 'POST', mode: 'no-cors',
-        body: JSON.stringify({ source: 'admin_delete_review', pass: currentPass, id })
-      });
-      showToast('Отзыв удалён');
+    async function deleteItem(source, id) {
+      await postAdmin({ source, id });
+      showToast('Удалено');
       setTimeout(loadData, 1000);
     }
 
